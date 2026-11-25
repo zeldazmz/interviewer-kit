@@ -174,64 +174,64 @@
   .tb-btn.alt:hover{background:#D06E2A}
   #export-wrap{display:flex;flex-direction:column;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:8px;box-shadow:0 6px 18px rgba(30,42,68,.18)}
   #export-wrap .tb-btn{box-shadow:none;padding:9px 14px;font-size:13px}
-  /* ===== 竖版（≤600px）：真实排版不缩放，正文≥14px、主问题 17px；导出长图也走竖版克隆体（375px），让手机查看与转发更友好 ===== */
+  /* ===== 竖版（375px）：类驱动而非媒体查询，导出克隆体同样命中；正文≥14px、主问题 17px ===== */
+  .page.narrow{width:100%;padding:20px 12px 280px}
+    .page.narrow .hero{padding:18px 16px;border-radius:16px}
+    .page.narrow .hero-name{font-size:30px}
+    .page.narrow .hero-role{font-size:19px}
+    .page.narrow .hero-tag{font-size:14px}
+    .page.narrow .hero-badge{font-size:12px;padding:4px 10px}
+    .page.narrow .wmark{font-size:11px}
+    .page.narrow .hero-focus{padding:9px 10px;gap:6px}
+    .page.narrow .focus-label{font-size:13px}
+    .page.narrow .focus-tag{font-size:13px;padding:4px 10px}
+    .page.narrow .sec{gap:8px;margin:26px 0 12px;flex-wrap:wrap}
+    .page.narrow .sec .no{font-size:14px}
+    .page.narrow .sec h2{font-size:21px}
+    .page.narrow .sec .hint{font-size:12px;margin-left:0;width:100%;text-align:left}
+    .page.narrow .match{padding:16px 14px}
+    .page.narrow .match-top{gap:12px;align-items:flex-start}
+    .page.narrow .match-badge{width:auto;min-width:56px;height:auto;min-height:56px;font-size:13px;line-height:1.2;padding:8px 10px}
+    .page.narrow .match-summary{font-size:14px;line-height:1.75}
+    .page.narrow .match-dim{grid-template-columns:1fr;gap:6px}
+    .page.narrow .md{font-size:13px}
+    .page.narrow .core h3{font-size:15px}
+    .page.narrow .core li{font-size:14px}
+    .page.narrow .card{padding:14px}
+    .page.narrow .card p,.page.narrow .card li{font-size:14px}
+    .page.narrow .tag{font-size:12px;padding:2px 7px}
+    .page.narrow .qcard{padding:16px 14px}
+    .page.narrow .qc-num{width:30px;height:30px;font-size:15px}
+    .page.narrow .qc-dim{font-size:13px}
+    .page.narrow .profile{padding:14px}
+    .page.narrow .prof-h{font-size:14px}
+    .page.narrow .tl-row{grid-template-columns:1fr;gap:2px;font-size:13px;padding:6px 0}
+    .page.narrow .cap-grid{grid-template-columns:1fr}
+    .page.narrow .cap-col li{font-size:13px}
+    .page.narrow .num-anchor{font-size:13px}
+    .page.narrow .qc-type{font-size:11px;padding:2px 6px}
+    .page.narrow .qc-main{display:block}
+    .page.narrow .qc-label{display:block;width:auto;font-size:12px;margin-bottom:4px;padding-top:0}
+    .page.narrow .qc-question{font-size:17px;line-height:1.7}
+    .page.narrow .qc-follow{display:block;padding:10px 12px}
+    .page.narrow .qc-follow p{grid-template-columns:1fr;gap:3px;font-size:14px}
+    .page.narrow .skill-tag{font-size:12px}
+    .page.narrow .qc-reason{display:block}
+    .page.narrow .qc-reason p{font-size:13px}
+    .page.narrow .qc-pair{grid-template-columns:1fr;gap:10px}
+    .page.narrow .pair-tag{font-size:13px}
+    .page.narrow .pair-card li{font-size:14px}
+    .page.narrow .hrsec .hr-head{padding:11px 14px}
+    .page.narrow .hrsec .hr-head h3{font-size:15px}
+    .page.narrow .hrsec .hr-body{padding:12px 14px}
+    .page.narrow .hrsec .hr-body p,.page.narrow .hrsec .hr-body li{font-size:14px;line-height:1.8}
+    .page.narrow .hrsec .hr-body .purpose{font-size:13px}
+    .page.narrow .ttable{padding:14px}
+    .page.narrow .trow{font-size:14px}
+    .page.narrow .pace{padding:14px}
+    .page.narrow .pace-row{display:block;font-size:14px}
+    .page.narrow .pace-row b{display:block;width:auto;margin-bottom:2px}
   @media (max-width:600px){
-    .page:not(.export-clone){width:100%;padding:20px 12px 280px}
-    .page:not(.export-clone) .hero{padding:18px 16px;border-radius:16px}
-    .page:not(.export-clone) .hero-name{font-size:30px}
-    .page:not(.export-clone) .hero-role{font-size:19px}
-    .page:not(.export-clone) .hero-tag{font-size:14px}
-    .page:not(.export-clone) .hero-badge{font-size:12px;padding:4px 10px}
-    .page:not(.export-clone) .wmark{font-size:11px}
-    .page:not(.export-clone) .hero-focus{padding:9px 10px;gap:6px}
-    .page:not(.export-clone) .focus-label{font-size:13px}
-    .page:not(.export-clone) .focus-tag{font-size:13px;padding:4px 10px}
-    .page:not(.export-clone) .sec{gap:8px;margin:26px 0 12px;flex-wrap:wrap}
-    .page:not(.export-clone) .sec .no{font-size:14px}
-    .page:not(.export-clone) .sec h2{font-size:21px}
-    .page:not(.export-clone) .sec .hint{font-size:12px;margin-left:0;width:100%;text-align:left}
-    .page:not(.export-clone) .match{padding:16px 14px}
-    .page:not(.export-clone) .match-top{gap:12px;align-items:flex-start}
-    .page:not(.export-clone) .match-badge{width:56px;height:56px;font-size:17px}
-    .page:not(.export-clone) .match-summary{font-size:14px;line-height:1.75}
-    .page:not(.export-clone) .match-dim{grid-template-columns:1fr;gap:6px}
-    .page:not(.export-clone) .md{font-size:13px}
-    .page:not(.export-clone) .core h3{font-size:15px}
-    .page:not(.export-clone) .core li{font-size:14px}
-    .page:not(.export-clone) .card{padding:14px}
-    .page:not(.export-clone) .card p,.page:not(.export-clone) .card li{font-size:14px}
-    .page:not(.export-clone) .tag{font-size:12px;padding:2px 7px}
-    .page:not(.export-clone) .qcard{padding:16px 14px}
-    .page:not(.export-clone) .qc-num{width:30px;height:30px;font-size:15px}
-    .page:not(.export-clone) .qc-dim{font-size:13px}
-    .page:not(.export-clone) .profile{padding:14px}
-    .page:not(.export-clone) .prof-h{font-size:14px}
-    .page:not(.export-clone) .tl-row{grid-template-columns:1fr;gap:2px;font-size:13px;padding:6px 0}
-    .page:not(.export-clone) .cap-grid{grid-template-columns:1fr}
-    .page:not(.export-clone) .cap-col li{font-size:13px}
-    .page:not(.export-clone) .num-anchor{font-size:13px}
-    .page:not(.export-clone) .qc-type{font-size:11px;padding:2px 6px}
-    .page:not(.export-clone) .qc-main{display:block}
-    .page:not(.export-clone) .qc-label{display:block;width:auto;font-size:12px;margin-bottom:4px;padding-top:0}
-    .page:not(.export-clone) .qc-question{font-size:17px;line-height:1.7}
-    .page:not(.export-clone) .qc-follow{display:block;padding:10px 12px}
-    .page:not(.export-clone) .qc-follow p{grid-template-columns:96px 1fr;gap:8px;font-size:14px}
-    .page:not(.export-clone) .skill-tag{font-size:12px}
-    .page:not(.export-clone) .qc-reason{display:block}
-    .page:not(.export-clone) .qc-reason p{font-size:13px}
-    .page:not(.export-clone) .qc-pair{grid-template-columns:1fr;gap:10px}
-    .page:not(.export-clone) .pair-tag{font-size:13px}
-    .page:not(.export-clone) .pair-card li{font-size:14px}
-    .page:not(.export-clone) .hrsec .hr-head{padding:11px 14px}
-    .page:not(.export-clone) .hrsec .hr-head h3{font-size:15px}
-    .page:not(.export-clone) .hrsec .hr-body{padding:12px 14px}
-    .page:not(.export-clone) .hrsec .hr-body p,.page:not(.export-clone) .hrsec .hr-body li{font-size:14px;line-height:1.8}
-    .page:not(.export-clone) .hrsec .hr-body .purpose{font-size:13px}
-    .page:not(.export-clone) .ttable{padding:14px}
-    .page:not(.export-clone) .trow{font-size:14px}
-    .page:not(.export-clone) .pace{padding:14px}
-    .page:not(.export-clone) .pace-row{display:block;font-size:14px}
-    .page:not(.export-clone) .pace-row b{display:block;width:auto;margin-bottom:2px}
     #toolbar{right:12px;bottom:12px}
     .tb-btn{padding:9px 14px;font-size:13px}
   }
@@ -390,10 +390,11 @@
     <div class="tables">
       <div class="ttable" id="biz-tt">
         <h3><span class="tt">业</span>业务面 30min</h3>
-        <div class="trow"><span>开场 / 优势展开（聊最自豪的经历）</span><span class="min">3'</span></div>
-        <div class="trow"><span>核心能力深挖（高光打法 + 情境前瞻）</span><span class="min">15'</span></div>
-        <div class="trow"><span>验证与风险（疑点中性进入）</span><span class="min">7'</span></div>
-        <div class="trow"><span>动机与吸引（双向收尾）</span><span class="min">5'</span></div>
+        <div class="trow"><span>开场 & 事实摸底（把简历模糊表述抠实）</span><span class="min">5'</span></div>
+        <div class="trow"><span>成功要素深挖（高光打法 + 上限）</span><span class="min">7'</span></div>
+        <div class="trow"><span>情境前瞻（真实场景现场处理）</span><span class="min">8'</span></div>
+        <div class="trow"><span>验证与风险（疑点中性进入）</span><span class="min">5'</span></div>
+        <div class="trow"><span>动机与收尾（双向选择）</span><span class="min">5'</span></div>
       </div>
       <div class="pace">
         <h3>面试节奏要点</h3>
@@ -407,7 +408,7 @@
   <!-- ===== footer ===== -->
   <footer data-mod="footer" style="margin-top:34px;padding-top:16px;padding-bottom:260px;border-top:1px solid var(--line);display:flex;justify-content:space-between;font-size:16px;color:var(--ink-2)">
     <span><b>面试官工作台</b> · 由 interviewer-kit 生成</span>
-    <span>可点击编辑 · 导出长图为 750px 版式</span>
+    <span>可点击编辑 · 导出长图为 375px 手机版式</span>
   </footer>
 
 </div>
@@ -555,8 +556,10 @@
     btn.textContent=LNG.generating;
     var page=document.getElementById('page');
     var clone=page.cloneNode(true);
-    // 导出克隆体用竖版手机版式（375px），让 html2canvas 自然吃到 @media (max-width:600px) 的字号规则
+    // 导出克隆体强制走竖版（375px 类驱动布局），并清掉移动端为悬浮工具栏预留的底部留白
     clone.style.transform='';clone.style.transformOrigin='';clone.style.width='375px';
+    clone.style.paddingBottom='24px';
+    clone.classList.add('narrow');
     // B9: 克隆体清空 id，避免与原页面重复 id 污染 DOM（导出用 data-mod 定位，不依赖 id）
     [].slice.call(clone.querySelectorAll('[id]')).forEach(function(n){n.removeAttribute('id');});
     var keepMap={
@@ -588,10 +591,12 @@
     var W,H,scale,SEG,segs,canvas,ctx,name,suffix;
     try{
       W=clone.offsetWidth;H=clone.offsetHeight;
-      var maxDim=16000;
-      scale=Math.min(3,maxDim/H);if(scale<0.75){scale=0.75;}
-      var maxSegH=Math.floor(maxDim/scale);
-      SEG=Math.min(H,maxSegH);
+      // 最终画布上限：单边 32000px、总面积 100M px；375px 宽 + 3x 输出 = 1125px，手机端清晰不糊
+      var MAX_DIM=32000,MAX_AREA=100e6;
+      scale=Math.min(3,MAX_DIM/H,Math.sqrt(MAX_AREA/(W*H)));
+      if(scale<0.5){scale=0.5;}
+      // 分段高度按 CSS px 计，单段渲染画布控制在 ~12M px 以内，避免长图白屏
+      SEG=Math.min(H,3000);
       segs=Math.max(1,Math.ceil(H/SEG));
       canvas=document.createElement('canvas');
       canvas.width=Math.round(W*scale);canvas.height=Math.round(H*scale);
@@ -652,15 +657,18 @@
   function fit(){
     var vw=document.documentElement.clientWidth;
     if(vw<=600){
+      page.classList.add('narrow');
       page.style.transform='';
       page.style.transformOrigin='';
       document.body.style.height='auto';
     }else if(vw<820){
+      page.classList.remove('narrow');
       var s=(vw-32)/750;
       page.style.transform='scale('+s+')';
       page.style.transformOrigin='top left';
       document.body.style.height=Math.ceil(page.offsetHeight*s)+'px';
     }else{
+      page.classList.remove('narrow');
       page.style.transform='';
       document.body.style.height='auto';
     }
