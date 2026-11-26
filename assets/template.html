@@ -556,10 +556,11 @@
     btn.textContent=LNG.generating;
     var page=document.getElementById('page');
     var clone=page.cloneNode(true);
-    // 导出克隆体强制走竖版（375px 类驱动布局），并清掉移动端为悬浮工具栏预留的底部留白
-    clone.style.transform='';clone.style.transformOrigin='';clone.style.width='375px';
+    // 导出克隆体保持 750px 桌面宽排版（字号更足、3 列画像导读、4 列时间线信息密度更高）；
+    // 输出 PNG 的像素密度由 scale 控制（750 × scale），手机上会按屏幕宽度等比缩放，天然清晰。
+    clone.style.transform='';clone.style.transformOrigin='';clone.style.width='750px';
     clone.style.paddingBottom='24px';
-    clone.classList.add('narrow');
+    clone.classList.remove('narrow');
     // B9: 克隆体清空 id，避免与原页面重复 id 污染 DOM（导出用 data-mod 定位，不依赖 id）
     [].slice.call(clone.querySelectorAll('[id]')).forEach(function(n){n.removeAttribute('id');});
     var keepMap={
@@ -591,12 +592,13 @@
     var W,H,scale,SEG,segs,canvas,ctx,name,suffix;
     try{
       W=clone.offsetWidth;H=clone.offsetHeight;
-      // 最终画布上限：单边 32000px、总面积 100M px；375px 宽 + 3x 输出 = 1125px，手机端清晰不糊
-      var MAX_DIM=32000,MAX_AREA=100e6;
+      // 输出画布上限：单边 40000px、总面积 180M px。scale 取整 + 下限 2，消除亚像素模糊：
+      // 750×2=1500px 输出宽在 Retina 手机上恰好 2x 显示，天然锐利；桌面版字号（主问题 20px、正文 17px）×2 = canvas 40px / 34px 字形，渲染质量拉满。
+      var MAX_DIM=40000,MAX_AREA=180e6;
       scale=Math.min(3,MAX_DIM/H,Math.sqrt(MAX_AREA/(W*H)));
-      if(scale<0.5){scale=0.5;}
-      // 分段高度按 CSS px 计，单段渲染画布控制在 ~12M px 以内，避免长图白屏
-      SEG=Math.min(H,3000);
+      scale=Math.max(2,Math.floor(scale));  // 强制整数且 ≥2
+      // 分段高度：CSS 1500px × scale（2~3）≈ 3000~4500 canvas px，单段 canvas ≤ 750*3*4500 ≈ 10.1M px，安全。
+      SEG=Math.min(H,1500);
       segs=Math.max(1,Math.ceil(H/SEG));
       canvas=document.createElement('canvas');
       canvas.width=Math.round(W*scale);canvas.height=Math.round(H*scale);

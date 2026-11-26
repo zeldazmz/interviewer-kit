@@ -763,10 +763,9 @@
     btn.textContent=LNG.generating;
     var page=document.getElementById('page');
     var clone=page.cloneNode(true);
-    clone.classList.add('export-clone');
-    clone.style.transform='';clone.style.transformOrigin='';clone.style.width='375px';
+    clone.style.transform='';clone.style.transformOrigin='';clone.style.width='750px';
     clone.style.paddingBottom='24px';
-    clone.classList.add('narrow');
+    clone.classList.remove('narrow');
     // B9: 克隆体清空 id，避免与原页面重复 id 污染 DOM（导出用 data-mod 定位，不依赖 id）
     [].slice.call(clone.querySelectorAll('[id]')).forEach(function(n){n.removeAttribute('id');});
     var keepMap={
@@ -798,10 +797,10 @@
     var W,H,scale,SEG,segs,canvas,ctx,name,suffix;
     try{
       W=clone.offsetWidth;H=clone.offsetHeight;
-      var MAX_DIM=32000,MAX_AREA=100e6;
+      var MAX_DIM=40000,MAX_AREA=180e6;
       scale=Math.min(3,MAX_DIM/H,Math.sqrt(MAX_AREA/(W*H)));
-      if(scale<0.5){scale=0.5;}
-      SEG=Math.min(H,3000);
+      scale=Math.max(2,Math.floor(scale));
+      SEG=Math.min(H,1500);
       segs=Math.max(1,Math.ceil(H/SEG));
       canvas=document.createElement('canvas');
       canvas.width=Math.round(W*scale);canvas.height=Math.round(H*scale);
