@@ -1,7 +1,7 @@
 # Interviewer Kit · v1.1 产品需求文档（PRD）
 
 > 面试官侧人岗匹配问题清单生成器
-> *Interviewer-side interview kit* · GitHub: zeldazmz/interviewer-kit · Release: v1.1.0 · 2025-11
+> GitHub: zeldazmz/interviewer-kit · 版本：v1.1.0 · 2025-11
 
 ---
 
@@ -279,6 +279,8 @@ interviewer-kit/
 │   └── host-adapters.md          # 宿主适配器（不硬编码工具名）
 ├── examples/                     # 中英文样例（虚构数据）
 ├── LICENSE                       # MIT
-├── README.md                     # 英文主版本
-└── README.zh-CN.md               # 中文版本
+├── README.md                     # 仓库首页（中文）
+└── docs/
+    ├── PRD.md                    # 中文产品需求文档
+    └── PRD.en.md                 # 英文产品需求文档
 ```
