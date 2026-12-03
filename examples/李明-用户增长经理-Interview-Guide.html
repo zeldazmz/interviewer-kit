@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html  lang="zh-CN"> lang="zh-CN">
+<html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -617,7 +617,7 @@
   <!-- ===== footer ===== -->
   <footer data-mod="footer" style="margin-top:34px;padding-top:16px;padding-bottom:260px;border-top:1px solid var(--line);display:flex;justify-content:space-between;font-size:16px;color:var(--ink-2)">
     <span><b>面试官工作台</b> · 由 interviewer-kit 生成</span>
-    <span>可点击编辑 · 导出长图为 375px 手机版式</span>
+    <span>可点击编辑 · 导出长图为 750px 版式</span>
   </footer>
 
 </div>
@@ -659,25 +659,47 @@
   var page=document.getElementById('page');
   var originHTML=page.innerHTML;
 
+  /* ===== 本地持久化：编辑自动存，加载恢复，重置清空 ===== */
+  var LS_PREFIX='interviewer-kit:v1:';
+  var LS_KEY=LS_PREFIX+(location.pathname||'default');
+  var saveTimer=null,suppressSave=false;
+  function lsGet(){try{return localStorage.getItem(LS_KEY);}catch(e){return null;}}
+  function lsSet(v){try{localStorage.setItem(LS_KEY,v);}catch(e){}}
+  function lsDel(){try{localStorage.removeItem(LS_KEY);}catch(e){}}
+  function saveEdit(){if(suppressSave)return;lsSet(page.innerHTML);}
+  function scheduleSave(){
+    if(saveTimer)clearTimeout(saveTimer);
+    saveTimer=setTimeout(function(){saveTimer=null;saveEdit();},500);
+  }
+  // 加载时恢复上一次编辑结果（originHTML 已在上面捕获，始终是 AI 原始版本）
+  var savedHTML=lsGet();
+  if(savedHTML){page.innerHTML=savedHTML;}
+
   /* ===== 编辑模式 ===== */
   var editing=false;
   var editBtn=document.getElementById('editBtn');
   function setEditing(on){
+    var was=editing;
     editing=on;
     document.body.classList.toggle('editing',on);
     var list=document.querySelectorAll('.editable');
     for(var i=0;i<list.length;i++){list[i].setAttribute('contenteditable',on?'true':'false');}
     editBtn.textContent=on?'完成编辑':'编辑';
+    // 退出编辑时把最后一批改动落盘
+    if(was&&!on){if(saveTimer){clearTimeout(saveTimer);saveTimer=null;}saveEdit();}
   }
   editBtn.addEventListener('click',function(){setEditing(!editing);});
+  document.addEventListener('input',function(e){
+    if(editing&&e.target&&e.target.closest&&e.target.closest('.editable')){scheduleSave();}
+  });
 
   /* ===== 编辑模式下点击标签/徽标删除 ===== */
   document.addEventListener('click',function(e){
     var t=e.target;
     if(document.body.classList.contains('editing')){
-      if(t.classList&&t.classList.contains('tag')){t.remove();return;}
+      if(t.classList&&t.classList.contains('tag')){t.remove();saveEdit();return;}
       if(t.classList&&t.classList.contains('chip-del')){
-        var c=t.parentNode;if(c){c.parentNode.removeChild(c);}return;
+        var c=t.parentNode;if(c){c.parentNode.removeChild(c);saveEdit();}return;
       }
     }
   });
@@ -690,6 +712,7 @@
     tag.innerHTML='<span class="editable">新聚焦点</span><span class="chip-del" title="编辑模式下点击删除">×</span>';
     focus.appendChild(tag);
     if(editing){tag.querySelector('.editable').setAttribute('contenteditable','true');}
+    saveEdit();
   };
 
   /* ===== 增删问题卡 ===== */
@@ -724,7 +747,7 @@
     }
     return d;
   }
-  window.delCard=function(btn){var c=btn.closest('.qcard,.hrsec');if(c){c.parentNode.removeChild(c);}};
+  window.delCard=function(btn){var c=btn.closest('.qcard,.hrsec');if(c){c.parentNode.removeChild(c);saveEdit();}};
   window.addCard=function(kind){
     var host=document.getElementById(kind==='biz'?'biz-list':'hr-list');
     var n=host.querySelectorAll('.qcard,.hrsec').length+1;
@@ -733,6 +756,7 @@
       var els=host.querySelectorAll('.editable');
       for(var i=0;i<els.length;i++){els[i].setAttribute('contenteditable','true');}
     }
+    saveEdit();
   };
 
   /* ===== 界面文案国际化（内容文案由 Agent 生成，这里只处理工具条/运行时/确认框） ===== */
@@ -854,8 +878,12 @@
   /* ===== 重置为 AI 生成版本 ===== */
   document.getElementById('resetBtn').addEventListener('click',function(){
     if(window.confirm(LNG.confirmReset)){
+      if(saveTimer){clearTimeout(saveTimer);saveTimer=null;}
+      suppressSave=true;
       page.innerHTML=originHTML;
       setEditing(false);
+      lsDel();
+      suppressSave=false;
     }
   });
 
@@ -879,6 +907,8 @@
       document.body.style.height='auto';
     }
   }
+  // 恢复的内容可能带 contenteditable=true，统一关闭编辑态
+  setEditing(false);
   fit();
   window.addEventListener('resize',fit);
 })();

@@ -63,8 +63,8 @@ JD / resume                    One conversation · 5 steps + hard self-check
        ⑤ Editable HTML · 3-channel export
                   │
                   ▼
-          375px portrait PNG
-        (mobile-first, easy to forward)
+          750px desktop PNG
+        (2–3x integer scale, sharp on Retina)
 ```
 
 **Hard constraints on question types:**
@@ -151,8 +151,8 @@ The interviewer follows the timing plan: open with a broad question and let the 
 ### 工程层
 
 - 单文件 HTML，内联渲染引擎（html2canvas），无 CDN，断网可用
-- Mobile view = 375px single column; export = 375px portrait (html2canvas naturally picks up the media-query rules — body 14px, main question 17px, tightened spacing)
-- 自适应 canvas scale（上限 16Kpx），长图分段渲染，PNG 超过 ~12 MB 自动降级 JPEG
+- Mobile view = 375px single column; export = 750px desktop layout (integer 2–3x scale, sharp on Retina; mobile media queries do not apply to the export clone)
+- Integer canvas scale 2–3x (canvas limits 40000px / 180M px), segmented rendering at 1500px CSS height, PNG over ~12 MB downgraded to JPEG
 - 导出失败弹 toast；不会悄悄生成白图然后"成功"
 - 导出按钮 busy-lock，防止双击崩溃
 - 宿主适配器设计（见 [`references/host-adapters.md`](references/host-adapters.md)）：只写能力层描述，不硬编码工具名
