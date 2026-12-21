@@ -355,8 +355,6 @@ interviewer-kit/（v4.6）
 ├── README.md                     # 仓库首页：痛点、方案、案例演示、快速上手
 ├── LICENSE                       # MIT 许可证
 ├── .gitignore                    # 忽略本地临时文件
-├── .github/
-│   └── workflows/pages.yml       # GitHub Pages：发布 examples/ 在线预览
 ├── assets/
 │   └── template.html             # 单文件 HTML 模板：内联 html2canvas、编辑与三通道导出 JS
 ├── data/

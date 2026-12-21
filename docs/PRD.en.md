@@ -355,8 +355,6 @@ interviewer-kit/ (v4.6)
 ├── README.md                     # Repository home page: pain points, solution, case demo, quick start
 ├── LICENSE                       # MIT license
 ├── .gitignore                    # Ignores local temporary files
-├── .github/
-│   └── workflows/pages.yml       # GitHub Pages: publishes examples/ as an online preview
 ├── assets/
 │   └── template.html             # Single-file HTML template: inlined html2canvas, editing and three-channel export JS
 ├── data/
