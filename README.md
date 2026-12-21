@@ -242,7 +242,7 @@ Q1 · F1 事实账本 · 必问 · 6′ · 客户盘子与口径
 
 ### 工程层
 
-- 单文件 HTML，内联渲染引擎（html2canvas），无 CDN，断网可用
+- 单文件 HTML，8 个模块（header / profile / match / checkpoints / biz / hr / agenda / footer），内联渲染引擎（html2canvas），无 CDN，断网可用
 - 手机端 = 375px 单列阅读视图；导出 = 750px 桌面版式（2–3x 整数 scale，Retina 清晰；竖版规则不作用于导出克隆体）
 - canvas 整数 scale 2–3x（单边上限 40000px、总面积 180M px），按 1500px CSS 高度分段渲染，PNG 超过 ~12 MB 自动降级 JPEG
 - 导出一致性：判读区常显、导出即全量，不依赖"展开"动作，避免长图丢内容或内容重叠
