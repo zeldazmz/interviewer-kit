@@ -81,7 +81,21 @@
   .cap-col.ok li::before{background:var(--green)}
   .cap-col.part li::before{background:#E8833A}
   .cap-col.gap li::before{background:var(--red)}
-  .num-anchor{font-size:15px;line-height:1.8;color:var(--ink-2);background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+  .anchor-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px}
+  .anchor-card{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-width:0}
+  .anchor-card .av{font-size:16px;font-weight:800;color:var(--ink);display:block;line-height:1.3}
+  .anchor-card .al{font-size:12.5px;color:var(--ink-2);display:block;margin-top:3px;line-height:1.5}
+  .anchor-card.warn{background:#FDF3EA;border-color:#F2D9BF}
+  .anchor-card.warn .av{color:#B45A1C}
+  .anchor-card.red{background:#FBEFED;border-color:#F0C9C2}
+  .anchor-card.red .av{color:var(--red)}
+  .ahead{display:grid;grid-template-columns:64px minmax(0,1.05fr) minmax(0,1.7fr) 48px;gap:12px;font-size:12.5px;color:var(--ink-2);padding-bottom:6px;border-bottom:1px solid var(--line)}
+  .arow{display:grid;grid-template-columns:64px minmax(0,1.05fr) minmax(0,1.7fr) 48px;gap:12px;align-items:baseline;padding:8px 0;border-bottom:1px dashed var(--line);font-size:15px;line-height:1.6}
+  .arow:last-child{border-bottom:none}
+  .arow .at{font-weight:700;color:var(--ink);white-space:nowrap}
+  .arow .aq{font-weight:600;color:var(--ink);min-width:0}
+  .arow .ag{color:var(--ink-2);min-width:0}
+  .arow .am{color:var(--orange);font-weight:700;text-align:right;white-space:nowrap}
   /* ===== 题源类型标签（F/S/C/R） ===== */
   .qc-type{font-size:13px;font-weight:700;border-radius:6px;padding:3px 8px;background:var(--navy-2);color:#fff;flex-shrink:0}
   .qc-type.f{background:#2A5BB7}
@@ -115,9 +129,27 @@
   .qc-follow>div{flex:1}
   .qc-follow p{display:grid;grid-template-columns:120px 1fr;gap:10px;align-items:flex-start;font-size:16px;color:var(--ink-2);line-height:1.7;padding:5px 0}
   .skill-tag{display:inline-block;font-size:14px;font-weight:700;color:#fff;background:var(--navy-2);border-radius:6px;padding:3px 6px;text-align:center;white-space:nowrap;line-height:1.5}
-  .qc-reason{display:flex;gap:12px;margin-top:12px;padding-top:11px;border-top:1px dashed var(--line)}
-  .qc-reason .qc-label{font-size:14px;color:#55637C;padding-top:2px}
-  .qc-reason p{font-size:15px;color:#55637C;line-height:1.7;flex:1}
+  /* ===== 题卡：必问/选问 · 机制依据 · 现场分支 ===== */
+  .qc-pri{font-size:13px;font-weight:700;border-radius:6px;padding:3px 8px;border:1px solid var(--navy);background:var(--navy);color:#fff;flex-shrink:0}
+  .qc-pri.opt{background:#fff;border-color:var(--line);color:var(--ink-2)}
+  .qc-branch{display:flex;gap:12px;margin-top:10px;border:1px dashed #CFD9E8;border-radius:12px;padding:11px 14px;background:#FBFCFE}
+  .qc-branch .qc-label{padding-top:4px}
+  .qc-branch>div{flex:1}
+  .qc-branch p{display:grid;grid-template-columns:52px 1fr;gap:9px;align-items:flex-start;font-size:15px;color:var(--ink-2);line-height:1.7;padding:4px 0}
+  .qc-branch p>span:last-child{min-width:0;overflow-wrap:anywhere;word-break:break-word}
+  .br-dir{font-size:13px;font-weight:800;border-radius:5px;text-align:center;padding:2px 4px;line-height:1.5;white-space:nowrap}
+  .br-dir.deep{background:#E7F1EB;color:#2F7A5B}
+  .br-dir.side{background:#EAF0FA;color:#2A5BB7}
+  .br-dir.stop{background:#FDF3EA;color:#B45A1C}
+  /* ===== 行业机制参考 ===== */
+/* ---- 判读标尺 ---- */
+/* ---- 前台 / 后台分层 ---- */
+.qc-know{margin-top:10px;font-size:14px;line-height:1.6;color:#245C46;background:#F1F8F4;border-left:3px solid #86BFA4;padding:8px 12px;border-radius:0 8px 8px 0}
+.qc-know b{font-weight:600;margin-right:5px}
+.qc-judge{margin-top:14px;border-top:1px dashed var(--line);padding-top:12px}
+.qc-judge .qc-branch{border:0;background:none;padding:0;margin-top:0}
+.page.narrow .qc-know{font-size:13px;padding:7px 10px}
+
   .qc-pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
   .pair-card{border-radius:12px;padding:13px 15px}
   .pair-tag{display:inline-block;font-size:15px;font-weight:800;margin-bottom:9px;padding:3px 10px;border-radius:6px}
@@ -193,7 +225,7 @@
     .page.narrow .match-top{gap:12px;align-items:flex-start}
     .page.narrow .match-badge{width:auto;min-width:56px;height:auto;min-height:56px;font-size:13px;line-height:1.2;padding:8px 10px}
     .page.narrow .match-summary{font-size:14px;line-height:1.75}
-    .page.narrow .match-dim{grid-template-columns:1fr;gap:6px}
+    .page.narrow .match-dim{grid-template-columns:repeat(2,1fr);gap:6px}
     .page.narrow .md{font-size:13px}
     .page.narrow .core h3{font-size:15px}
     .page.narrow .core li{font-size:14px}
@@ -208,16 +240,26 @@
     .page.narrow .tl-row{grid-template-columns:1fr;gap:2px;font-size:13px;padding:6px 0}
     .page.narrow .cap-grid{grid-template-columns:1fr}
     .page.narrow .cap-col li{font-size:13px}
-    .page.narrow .num-anchor{font-size:13px}
+    .page.narrow .anchor-grid{grid-template-columns:repeat(2,1fr);gap:8px}
+    .page.narrow .anchor-card .av{font-size:14px}
+    .page.narrow .ahead{display:none}
+    .page.narrow .arow{grid-template-columns:1fr;gap:3px}
+    .page.narrow .arow .am{text-align:left}
     .page.narrow .qc-type{font-size:11px;padding:2px 6px}
+    .page.narrow .qc-head{flex-wrap:wrap;gap:6px;align-items:center}
+    .page.narrow .qc-type,.page.narrow .qc-pri{white-space:nowrap}
+    .page.narrow .qc-dim{flex:1 1 100%;font-size:13px;line-height:1.5}
+    .page.narrow footer[data-mod="footer"]{flex-direction:column;gap:6px;font-size:13px;padding-bottom:110px}
     .page.narrow .qc-main{display:block}
     .page.narrow .qc-label{display:block;width:auto;font-size:12px;margin-bottom:4px;padding-top:0}
     .page.narrow .qc-question{font-size:17px;line-height:1.7}
     .page.narrow .qc-follow{display:block;padding:10px 12px}
     .page.narrow .qc-follow p{grid-template-columns:1fr;gap:3px;font-size:14px}
-    .page.narrow .skill-tag{font-size:12px}
-    .page.narrow .qc-reason{display:block}
-    .page.narrow .qc-reason p{font-size:13px}
+    .page.narrow .skill-tag{font-size:12px;display:block;width:max-content;margin:0 0 3px}
+    .page.narrow .qc-pri{font-size:11px;padding:2px 6px}
+    .page.narrow .qc-judge .qc-branch{display:block;padding:0}
+    .page.narrow .qc-branch p{grid-template-columns:48px 1fr;gap:6px;font-size:13px}
+    .page.narrow .br-dir{font-size:11px}
     .page.narrow .qc-pair{grid-template-columns:1fr;gap:10px}
     .page.narrow .pair-tag{font-size:13px}
     .page.narrow .pair-card li{font-size:14px}
@@ -256,7 +298,7 @@
     </div>
     <h1 class="hero-name editable">人选姓名</h1>
     <p class="hero-role editable">目标岗位 · 工作地</p>
-    <p class="hero-tag editable">一句话核心标识（身份标签）</p>
+    <p class="hero-tag editable">现状定位 · 履历底子 · 擅长打法 · 客观短板（一句话，中性陈述，不写评价腔）</p>
     <div class="hero-focus">
       <span class="focus-label">面试建议</span>
       <span class="focus-tag"><span class="editable">聚焦点一</span><span class="chip-del" title="编辑模式下点击删除">×</span></span>
@@ -280,9 +322,9 @@
           <div class="tl-row gap-row"><span class="tl-time editable">2023.08–至今</span><span class="tl-org editable">空档</span><span class="tl-role editable">—</span><span class="tl-out editable">去向待核实</span></div>
         </div>
       </div>
-      <!-- 能力要素三栏盘点：始终输出，三栏对称；某栏无内容写「无」 -->
+      <!-- 能力要素三栏盘点 + 关键数字锚点：合并为一块；数字用卡片扫读，冲突/存疑用 warn、红线用 red -->
       <div class="prof-block">
-        <h3 class="prof-h">能力要素盘点</h3>
+        <h3 class="prof-h">能力要素与关键数字</h3>
         <div class="cap-grid">
           <div class="cap-col ok">
             <div class="cap-t">已验证的能力</div>
@@ -297,11 +339,12 @@
             <ul><li class="editable">带 20 人团队证据</li><li class="editable">经营数据（毛利 / 费用 / 人效）</li><li class="editable">履历空档</li></ul>
           </div>
         </div>
-      </div>
-      <!-- 关键数字锚点：正负数字并列，不筛选 -->
-      <div class="prof-block">
-        <h3 class="prof-h">关键数字锚点</h3>
-        <p class="num-anchor editable">合同 X 万 / 回款 Y 万 / 回款率 Z% / 空档 N 个月 / 团队规模无数据</p>
+        <div class="anchor-grid">
+          <div class="anchor-card"><span class="av editable">X 万</span><span class="al editable">合同额</span></div>
+          <div class="anchor-card warn"><span class="av editable">Y 万</span><span class="al editable">回款（待核口径）</span></div>
+          <div class="anchor-card"><span class="av editable">Z%</span><span class="al editable">回款率</span></div>
+          <div class="anchor-card red"><span class="av editable">N 个月</span><span class="al editable">履历空档</span></div>
+        </div>
       </div>
     </div>
   </section>
@@ -342,20 +385,30 @@
       <!-- data-sample：示例教学卡，生成时替换为真实内容 -->
       <div class="qcard" data-sample>
         <button class="del-btn" type="button" onclick="delCard(this)">删除</button>
-        <div class="qc-head"><span class="qc-num">Q1</span><span class="qc-type f editable">F 事实摸底</span><span class="qc-dim editable">考察维度：…</span></div>
+        <div class="qc-head"><span class="qc-num">Q1</span><span class="qc-type f editable">F1 事实账本</span><span class="qc-pri">必问</span><span class="qc-dim editable">5′ · 核时间线</span></div>
         <div class="qc-main"><span class="qc-label">主问题</span><p class="qc-question editable">主问题文本（引用简历具体经历/数据）。</p></div>
         <div class="qc-follow">
-          <span class="qc-label">追问路径</span>
+          <span class="qc-label">追问</span>
           <div>
             <p class="editable"><span class="skill-tag">[对口径]</span>追问话术一</p>
             <p class="editable"><span class="skill-tag">[漏斗追问]</span>追问话术二</p>
             <p class="editable"><span class="skill-tag">[对抗验证]</span>追问话术三</p>
           </div>
         </div>
-        <div class="qc-reason"><span class="qc-label">设计原理</span><p class="editable">为什么这么问能验证该维度（含简历验证逻辑）。</p></div>
+        <p class="qc-know editable"><b>听完该知道</b>这道题问完能不能下结论的一句话。</p>
+        <div class="qc-judge">
+        <div class="qc-branch">
+          <span class="qc-label">现场分支</span>
+          <div>
+            <p class="editable"><span class="br-dir deep">往深</span><span>听到「…」→ 往下压一层的话术</span></p>
+            <p class="editable"><span class="br-dir side">往侧</span><span>听到「…」→ 换个角度验证的话术</span></p>
+            <p class="editable"><span class="br-dir stop">往短</span><span>听到「…」→ 止损收题，把时间给别的题</span></p>
+          </div>
+        </div>
         <div class="qc-pair">
           <div class="pair-card good-card"><span class="pair-tag">高分锚定</span><ul class="good"><li class="editable">期望听到的要素一</li><li class="editable">期望听到的要素二</li></ul></div>
           <div class="pair-card bad-card"><span class="pair-tag">红旗信号</span><ul class="bad"><li class="editable">不OK回答一</li><li class="editable">不OK回答二</li></ul></div>
+        </div>
         </div>
       </div>
 
@@ -390,11 +443,12 @@
     <div class="tables">
       <div class="ttable" id="biz-tt">
         <h3><span class="tt">业</span>业务面 30min</h3>
-        <div class="trow"><span>开场 & 事实摸底（把简历模糊表述抠实）</span><span class="min">5'</span></div>
-        <div class="trow"><span>成功要素深挖（高光打法 + 上限）</span><span class="min">7'</span></div>
-        <div class="trow"><span>情境前瞻（真实场景现场处理）</span><span class="min">8'</span></div>
-        <div class="trow"><span>验证与风险（疑点中性进入）</span><span class="min">5'</span></div>
-        <div class="trow"><span>动机与收尾（双向选择）</span><span class="min">5'</span></div>
+        <div class="ahead"><span>时间</span><span>环节</span><span>目标</span><span>时长</span></div>
+        <div class="arow"><span class="at">0-5'</span><span class="aq editable">事实摸底</span><span class="ag editable">把简历模糊表述抠实</span><span class="am">5'</span></div>
+        <div class="arow"><span class="at">5-12'</span><span class="aq editable">成功要素深挖</span><span class="ag editable">高光打法 + 上限</span><span class="am">7'</span></div>
+        <div class="arow"><span class="at">12-20'</span><span class="aq editable">情境前瞻</span><span class="ag editable">真实场景现场处理</span><span class="am">8'</span></div>
+        <div class="arow"><span class="at">20-25'</span><span class="aq editable">验证与风险</span><span class="ag editable">疑点中性进入</span><span class="am">5'</span></div>
+        <div class="arow"><span class="at">25-30'</span><span class="aq editable">动机与收尾</span><span class="ag editable">双向选择</span><span class="am">5'</span></div>
       </div>
       <div class="pace">
         <h3>面试节奏要点</h3>
@@ -515,16 +569,22 @@
     if(kind==='biz'){
       d.innerHTML=
         '<button class="del-btn" type="button" onclick="delCard(this)">删除</button>'+
-        '<div class="qc-head"><span class="qc-num">'+num+'</span><span class="qc-type s editable">S 成功要素</span><span class="qc-dim editable">'+label+'：</span></div>'+
+        '<div class="qc-head"><span class="qc-num">'+num+'</span><span class="qc-type s editable">S 成功要素</span><span class="qc-pri">必问</span><span class="qc-dim editable">'+label+'：</span></div>'+
         '<div class="qc-main"><span class="qc-label">主问题</span><p class="qc-question editable">（填写主问题）</p></div>'+
         '<div class="qc-follow"><span class="qc-label">追问路径</span><div>'+
           '<p class="editable"><span class="skill-tag">[STAR补问]</span>（追问话术）</p>'+
           '<p class="editable"><span class="skill-tag">[递进追问]</span>（追问话术）</p>'+
         '</div></div>'+
-        '<div class="qc-reason"><span class="qc-label">设计原理</span><p class="editable">（为什么这么问）</p></div>'+
+        '<div class="qc-judge">'+
+        '<div class="qc-branch"><span class="qc-label">现场分支</span><div>'+
+          '<p class="editable"><span class="br-dir deep">往深</span><span>（听到什么 → 往下压）</span></p>'+
+          '<p class="editable"><span class="br-dir side">往侧</span><span>（听到什么 → 换角度）</span></p>'+
+          '<p class="editable"><span class="br-dir stop">往短</span><span>（听到什么 → 止损收题）</span></p>'+
+        '</div></div>'+
         '<div class="qc-pair">'+
           '<div class="pair-card good-card"><span class="pair-tag">高分锚定</span><ul class="good"><li class="editable">（期望听到）</li></ul></div>'+
           '<div class="pair-card bad-card"><span class="pair-tag">红旗信号</span><ul class="bad"><li class="editable">（不OK回答）</li></ul></div>'+
+        '</div>'+
         '</div>';
     }else{
       var cn=['一','二','三','四','五','六','七','八'];
@@ -579,10 +639,10 @@
     var oldTxt=btn.textContent;
     btn.textContent=LNG.generating;
     var page=document.getElementById('page');
-    var clone=page.cloneNode(true);
+    var clone=page.cloneNode(true);     // 判读区已常显，导出直接克隆即可，长图天然全量
     // 导出克隆体保持 750px 桌面宽排版（字号更足、3 列画像导读、4 列时间线信息密度更高）；
     // 输出 PNG 的像素密度由 scale 控制（750 × scale），手机上会按屏幕宽度等比缩放，天然清晰。
-    clone.style.transform='';clone.style.transformOrigin='';clone.style.width='750px';
+    clone.style.transform='';clone.style.transformOrigin='';clone.style.width='750px';var cf=clone.querySelector('footer');if(cf){cf.style.paddingBottom='20px';};
     clone.style.paddingBottom='24px';
     clone.classList.remove('narrow');
     // B9: 克隆体清空 id，避免与原页面重复 id 污染 DOM（导出用 data-mod 定位，不依赖 id）

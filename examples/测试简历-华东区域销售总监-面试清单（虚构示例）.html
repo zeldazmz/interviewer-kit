@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>李明 · 高级用户增长经理 · 面试问题清单</title>
+<title>面试问题清单</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='3' width='26' height='26' rx='7' fill='%231E2A44'/%3E%3Ccircle cx='11' cy='16' r='3.2' fill='%23E8833A'/%3E%3Crect x='17' y='13' width='9' height='6' rx='1.6' fill='%23FFFFFF'/%3E%3C/svg%3E">
 <style>
   :root{
@@ -81,7 +81,21 @@
   .cap-col.ok li::before{background:var(--green)}
   .cap-col.part li::before{background:#E8833A}
   .cap-col.gap li::before{background:var(--red)}
-  .num-anchor{font-size:15px;line-height:1.8;color:var(--ink-2);background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+  .anchor-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px}
+  .anchor-card{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-width:0}
+  .anchor-card .av{font-size:16px;font-weight:800;color:var(--ink);display:block;line-height:1.3}
+  .anchor-card .al{font-size:12.5px;color:var(--ink-2);display:block;margin-top:3px;line-height:1.5}
+  .anchor-card.warn{background:#FDF3EA;border-color:#F2D9BF}
+  .anchor-card.warn .av{color:#B45A1C}
+  .anchor-card.red{background:#FBEFED;border-color:#F0C9C2}
+  .anchor-card.red .av{color:var(--red)}
+  .ahead{display:grid;grid-template-columns:64px minmax(0,1.05fr) minmax(0,1.7fr) 48px;gap:12px;font-size:12.5px;color:var(--ink-2);padding-bottom:6px;border-bottom:1px solid var(--line)}
+  .arow{display:grid;grid-template-columns:64px minmax(0,1.05fr) minmax(0,1.7fr) 48px;gap:12px;align-items:baseline;padding:8px 0;border-bottom:1px dashed var(--line);font-size:15px;line-height:1.6}
+  .arow:last-child{border-bottom:none}
+  .arow .at{font-weight:700;color:var(--ink);white-space:nowrap}
+  .arow .aq{font-weight:600;color:var(--ink);min-width:0}
+  .arow .ag{color:var(--ink-2);min-width:0}
+  .arow .am{color:var(--orange);font-weight:700;text-align:right;white-space:nowrap}
   /* ===== 题源类型标签（F/S/C/R） ===== */
   .qc-type{font-size:13px;font-weight:700;border-radius:6px;padding:3px 8px;background:var(--navy-2);color:#fff;flex-shrink:0}
   .qc-type.f{background:#2A5BB7}
@@ -115,9 +129,27 @@
   .qc-follow>div{flex:1}
   .qc-follow p{display:grid;grid-template-columns:120px 1fr;gap:10px;align-items:flex-start;font-size:16px;color:var(--ink-2);line-height:1.7;padding:5px 0}
   .skill-tag{display:inline-block;font-size:14px;font-weight:700;color:#fff;background:var(--navy-2);border-radius:6px;padding:3px 6px;text-align:center;white-space:nowrap;line-height:1.5}
-  .qc-reason{display:flex;gap:12px;margin-top:12px;padding-top:11px;border-top:1px dashed var(--line)}
-  .qc-reason .qc-label{font-size:14px;color:#55637C;padding-top:2px}
-  .qc-reason p{font-size:15px;color:#55637C;line-height:1.7;flex:1}
+  /* ===== 题卡：必问/选问 · 机制依据 · 现场分支 ===== */
+  .qc-pri{font-size:13px;font-weight:700;border-radius:6px;padding:3px 8px;border:1px solid var(--navy);background:var(--navy);color:#fff;flex-shrink:0}
+  .qc-pri.opt{background:#fff;border-color:var(--line);color:var(--ink-2)}
+  .qc-branch{display:flex;gap:12px;margin-top:10px;border:1px dashed #CFD9E8;border-radius:12px;padding:11px 14px;background:#FBFCFE}
+  .qc-branch .qc-label{padding-top:4px}
+  .qc-branch>div{flex:1}
+  .qc-branch p{display:grid;grid-template-columns:52px 1fr;gap:9px;align-items:flex-start;font-size:15px;color:var(--ink-2);line-height:1.7;padding:4px 0}
+  .qc-branch p>span:last-child{min-width:0;overflow-wrap:anywhere;word-break:break-word}
+  .br-dir{font-size:13px;font-weight:800;border-radius:5px;text-align:center;padding:2px 4px;line-height:1.5;white-space:nowrap}
+  .br-dir.deep{background:#E7F1EB;color:#2F7A5B}
+  .br-dir.side{background:#EAF0FA;color:#2A5BB7}
+  .br-dir.stop{background:#FDF3EA;color:#B45A1C}
+  /* ===== 行业机制参考 ===== */
+/* ---- 判读标尺 ---- */
+/* ---- 前台 / 后台分层 ---- */
+.qc-know{margin-top:10px;font-size:14px;line-height:1.6;color:#245C46;background:#F1F8F4;border-left:3px solid #86BFA4;padding:8px 12px;border-radius:0 8px 8px 0}
+.qc-know b{font-weight:600;margin-right:5px}
+.qc-judge{margin-top:14px;border-top:1px dashed var(--line);padding-top:12px}
+.qc-judge .qc-branch{border:0;background:none;padding:0;margin-top:0}
+.page.narrow .qc-know{font-size:13px;padding:7px 10px}
+
   .qc-pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
   .pair-card{border-radius:12px;padding:13px 15px}
   .pair-tag{display:inline-block;font-size:15px;font-weight:800;margin-bottom:9px;padding:3px 10px;border-radius:6px}
@@ -174,7 +206,7 @@
   .tb-btn.alt:hover{background:#D06E2A}
   #export-wrap{display:flex;flex-direction:column;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:8px;box-shadow:0 6px 18px rgba(30,42,68,.18)}
   #export-wrap .tb-btn{box-shadow:none;padding:9px 14px;font-size:13px}
-  /* ===== 竖版（≤600px）：真实排版不缩放，正文≥14px、主问题 17px；导出时克隆体带 .export-clone 类，不应用竖版规则，保持 750px 桌面版式 ===== */
+  /* ===== 竖版（375px）：类驱动而非媒体查询，导出克隆体同样命中；正文≥14px、主问题 17px ===== */
   .page.narrow{width:100%;padding:20px 12px 280px}
     .page.narrow .hero{padding:18px 16px;border-radius:16px}
     .page.narrow .hero-name{font-size:30px}
@@ -193,7 +225,7 @@
     .page.narrow .match-top{gap:12px;align-items:flex-start}
     .page.narrow .match-badge{width:auto;min-width:56px;height:auto;min-height:56px;font-size:13px;line-height:1.2;padding:8px 10px}
     .page.narrow .match-summary{font-size:14px;line-height:1.75}
-    .page.narrow .match-dim{grid-template-columns:1fr;gap:6px}
+    .page.narrow .match-dim{grid-template-columns:repeat(2,1fr);gap:6px}
     .page.narrow .md{font-size:13px}
     .page.narrow .core h3{font-size:15px}
     .page.narrow .core li{font-size:14px}
@@ -208,16 +240,26 @@
     .page.narrow .tl-row{grid-template-columns:1fr;gap:2px;font-size:13px;padding:6px 0}
     .page.narrow .cap-grid{grid-template-columns:1fr}
     .page.narrow .cap-col li{font-size:13px}
-    .page.narrow .num-anchor{font-size:13px}
+    .page.narrow .anchor-grid{grid-template-columns:repeat(2,1fr);gap:8px}
+    .page.narrow .anchor-card .av{font-size:14px}
+    .page.narrow .ahead{display:none}
+    .page.narrow .arow{grid-template-columns:1fr;gap:3px}
+    .page.narrow .arow .am{text-align:left}
     .page.narrow .qc-type{font-size:11px;padding:2px 6px}
+    .page.narrow .qc-head{flex-wrap:wrap;gap:6px;align-items:center}
+    .page.narrow .qc-type,.page.narrow .qc-pri{white-space:nowrap}
+    .page.narrow .qc-dim{flex:1 1 100%;font-size:13px;line-height:1.5}
+    .page.narrow footer[data-mod="footer"]{flex-direction:column;gap:6px;font-size:13px;padding-bottom:110px}
     .page.narrow .qc-main{display:block}
     .page.narrow .qc-label{display:block;width:auto;font-size:12px;margin-bottom:4px;padding-top:0}
     .page.narrow .qc-question{font-size:17px;line-height:1.7}
     .page.narrow .qc-follow{display:block;padding:10px 12px}
     .page.narrow .qc-follow p{grid-template-columns:1fr;gap:3px;font-size:14px}
-    .page.narrow .skill-tag{font-size:12px}
-    .page.narrow .qc-reason{display:block}
-    .page.narrow .qc-reason p{font-size:13px}
+    .page.narrow .skill-tag{font-size:12px;display:block;width:max-content;margin:0 0 3px}
+    .page.narrow .qc-pri{font-size:11px;padding:2px 6px}
+    .page.narrow .qc-judge .qc-branch{display:block;padding:0}
+    .page.narrow .qc-branch p{grid-template-columns:48px 1fr;gap:6px;font-size:13px}
+    .page.narrow .br-dir{font-size:11px}
     .page.narrow .qc-pair{grid-template-columns:1fr;gap:10px}
     .page.narrow .pair-tag{font-size:13px}
     .page.narrow .pair-card li{font-size:14px}
@@ -245,380 +287,367 @@
 <body>
 
 <div class="page" id="page">
-
-  <!-- ===== 1 头部（人选名字 + 岗位 + 身份标识 + 面试建议聚焦条） ===== -->
-  
+  <!-- ===== 1 头部 ===== -->
   <section class="hero" data-mod="header">
     <div class="grid-lines" aria-hidden="true"></div>
-    <div class="wmark editable">内部资料 · 仅限面试评估使用</div>
+    <div class="wmark editable">内部资料 · 仅限面试评估使用（虚构示例）</div>
     <div class="hero-top">
-      <span class="hero-badge editable">2026-11-25</span>
-      <span class="hero-badge mid editable">匹配度 · 中高</span>
+      <span class="hero-badge editable">2026-12-20</span>
+      <span class="hero-badge mid editable">匹配度 · 中</span>
     </div>
-    <h1 class="hero-name editable">李明</h1>
-    <p class="hero-role editable">高级用户增长经理 · 上海</p>
-    <p class="hero-tag editable">7 年增长老兵：带过 4 人和 7 人小团队、拉新 320 万、GMV 从 0 做到 2400 万；空档 14 个月需核实</p>
+    <h1 class="hero-name editable">测试简历</h1>
+    <p class="hero-role editable">华东区域销售总监（安全） · 20-35K · 带团队 · base 杭州</p>
+    <p class="hero-tag editable">35 岁杭州泽安华东区域销售总监，13 年 ToB 销售、9 年网安、3 年带团队，擅长金融政企客户经营与渠道体系搭建；但增长数字均无绝对值口径，渠道与直销贡献未拆分，管理年限偏短</p>
     <div class="hero-focus">
       <span class="focus-label">面试建议</span>
-      <span class="focus-tag"><span class="editable">先摸真实管理权责</span><span class="chip-del" title="编辑模式下点击删除">×</span></span>
-      <span class="focus-tag"><span class="editable">再验 14 个月空档</span><span class="chip-del" title="编辑模式下点击删除">×</span></span>
-      <span class="focus-tag"><span class="editable">重点看经营意识</span><span class="chip-del" title="编辑模式下点击删除">×</span></span>
+      <span class="focus-tag"><span class="editable">业绩口径与渠道占比</span><span class="chip-del" title="编辑模式下点击删除">×</span></span>
+      <span class="focus-tag"><span class="editable">大单个人成色</span><span class="chip-del" title="编辑模式下点击删除">×</span></span>
+      <span class="focus-tag"><span class="editable">换平台后的资源平移</span><span class="chip-del" title="编辑模式下点击删除">×</span></span>
     </div>
     <button class="add-chip" type="button" onclick="addChip()">+ 添加聚焦点</button>
   </section>
 
-
-  <!-- ===== 2 人选画像 · 简历导读（中立铺开：先看背景路径，再看人岗匹配） ===== -->
-  
+  <!-- ===== 2 人选画像 · 简历导读 ===== -->
   <section data-mod="profile">
     <div class="sec"><span class="no">PROFILE</span><h2>人选画像 · 简历导读</h2><span class="hint">中立呈现，不挑亮点</span></div>
     <div class="profile">
       <div class="prof-block">
         <h3 class="prof-h">职业路径</h3>
         <div class="timeline">
-          <div class="tl-row"><span class="tl-time editable">2022.03–2023.08</span><span class="tl-org editable">某社区团购公司</span><span class="tl-role editable">增长负责人 · 带 7 人</span><span class="tl-out editable">GMV 从 0 做到月均 2400 万 · 17 个月</span></div>
-          <div class="tl-row"><span class="tl-time editable">2019.07–2022.02</span><span class="tl-org editable">某在线教育公司</span><span class="tl-role editable">增长经理 → 负责人（2020 晋升，带 4 人）</span><span class="tl-out editable">拉新 320 万 · CAC 48→31（-35%） · 2 年 7 个月</span></div>
-          <div class="tl-row"><span class="tl-time editable">2016.07–2019.06</span><span class="tl-org editable">某电商公司</span><span class="tl-role editable">运营专员 → 高级运营</span><span class="tl-out editable">运营基础 + 分析 · 3 年</span></div>
-          <div class="tl-row gap-row"><span class="tl-time editable">2023.09–至今</span><span class="tl-org editable">空档</span><span class="tl-role editable">—</span><span class="tl-out editable">个人项目 · 去向待核实 · 14 个月</span></div>
+          <div class="tl-row"><span class="tl-time editable">2013.07–2017.02</span><span class="tl-org editable">苏州拓安网络</span><span class="tl-role editable">销售工程师</span><span class="tl-out editable">苏南渠道支持与投标；年均支持渠道项目 40+ | 3 年 7 个月</span></div>
+          <div class="tl-row"><span class="tl-time editable">2017.03–2021.05</span><span class="tl-org editable">杭州睿数信息</span><span class="tl-role editable">行业销售经理（金融）</span><span class="tl-out editable">银行、证券客户；年均合同约 1500 万；政务云项目厂商侧 300 万 | 4 年 2 个月</span></div>
+          <div class="tl-row"><span class="tl-time editable">2021.06–至今</span><span class="tl-org editable">杭州泽安信息</span><span class="tl-role editable">华东区域销售总监</span><span class="tl-out editable">带 6 名销售；2023 +28%、2024 +15%；渠道 20→45 家；年度回款约 2800 万 | 4 年 6 个月</span></div>
         </div>
       </div>
       <div class="prof-block">
-        <h3 class="prof-h">能力要素盘点</h3>
+        <h3 class="prof-h">能力要素与关键数字</h3>
         <div class="cap-grid">
           <div class="cap-col ok">
             <div class="cap-t">已验证的能力</div>
-            <ul>
-              <li class="editable">拉新：裂变体系单月 60 万新增，拉新 320 万</li>
-              <li class="editable">CAC 优化：48→31，-35%</li>
-              <li class="editable">带小团队：4 人和 7 人，均已晋升负责人</li>
-              <li class="editable">从 0 到 1：GMV 从 0 到月均 2400 万</li>
-            </ul>
+            <ul><li class="editable">金融行业客户覆盖（3 家城商行、2 家券商）</li><li class="editable">渠道体系搭建（20→45 家、报备与保护价）</li><li class="editable">厂商与集成商两种角色都经历过</li><li class="editable">大单跟进经历（1200 万、600 万、900 万项目侧）</li></ul>
           </div>
           <div class="cap-col part">
             <div class="cap-t">自述待验证</div>
-            <ul>
-              <li class="editable">GMV 2400 万的毛利结构与回本周期（简历未提）</li>
-              <li class="editable">带 4/7 人的具体权责（考核权、人事权？）</li>
-            </ul>
+            <ul><li class="editable">+28%/+15% 增长（无绝对值基线）</li><li class="editable">年度回款 2800 万（合同额还是回款待核）</li><li class="editable">销售运营动作（台账、漏斗、commit 对账）</li><li class="editable">1200 万城商行项目的个人主导程度</li></ul>
           </div>
           <div class="cap-col gap">
             <div class="cap-t">明确缺失</div>
-            <ul>
-              <li class="editable">8 人以上团队（岗位要 5-8 人，已验证最大 7 人）</li>
-              <li class="editable">5 年完整增长经验（简历总计 7 年，但空档 14 个月）</li>
-              <li class="editable">直播/电商行业（岗位优先，候选人在电商只做运营未到增长）</li>
-            </ul>
+            <ul><li class="editable">续保率与复购数据</li><li class="editable">团队培养与淘汰案例</li><li class="editable">渠道与直销的业绩拆分</li><li class="editable">在看机会的原因</li></ul>
           </div>
         </div>
-      </div>
-      <div class="prof-block">
-        <h3 class="prof-h">关键数字锚点</h3>
-        <p class="num-anchor editable">拉新 320 万 / CAC 48→31（-35%） / 裂变 60 万 / GMV 月均 2400 万 / <b>团队最大 7 人</b> / <b>空档 14 个月</b> / 上海</p>
+        <div class="anchor-grid">
+          <div class="anchor-card"><span class="av editable">13 年 / 9 年</span><span class="al editable">ToB 销售 / 网络安全行业</span></div>
+          <div class="anchor-card warn"><span class="av editable">3 年</span><span class="al editable">带团队年限（现团队 6 人）</span></div>
+          <div class="anchor-card warn"><span class="av editable">+28% / +15%</span><span class="al editable">2023 / 2024 增长，均无任务基数</span></div>
+          <div class="anchor-card warn"><span class="av editable">2800 万</span><span class="al editable">年度回款（合同额与回款口径未区分）</span></div>
+          <div class="anchor-card"><span class="av editable">20 → 45 家</span><span class="al editable">签约渠道伙伴</span></div>
+          <div class="anchor-card warn"><span class="av editable">1200 万</span><span class="al editable">城商行全网改造（直销还是渠道待核）</span></div>
+          <div class="anchor-card"><span class="av editable">600 万</span><span class="al editable">证券 DLP 项目，半年回款完成</span></div>
+          <div class="anchor-card"><span class="av editable">300 万</span><span class="al editable">政务云项目厂商侧合同（集成商合作）</span></div>
+          <div class="anchor-card"><span class="av editable">1500 万</span><span class="al editable">睿数时期年均合同额</span></div>
+          <div class="anchor-card"><span class="av editable">3 家 / 2 家</span><span class="al editable">主力城商行 / 券商客户</span></div>
+          <div class="anchor-card red"><span class="av editable">未提供</span><span class="al editable">续保率与复购数据</span></div>
+          <div class="anchor-card warn"><span class="av editable">现薪未披露</span><span class="al editable">岗位段 20-35K，薪酬落差未谈</span></div>
+        </div>
       </div>
     </div>
   </section>
 
-
-  <!-- ===== 3 匹配度诊断（结论，基于画像逐维对照） ===== -->
-  
+  <!-- ===== 3 匹配度诊断 ===== -->
   <section data-mod="match">
     <div class="sec"><span class="no">MATCH</span><h2>匹配度诊断</h2><span class="hint">按岗位画像逐维对照</span></div>
     <div class="match">
       <div class="match-top">
-        <div class="match-badge mid editable">中高</div>
-        <p class="match-summary editable">达标项：<b>增长方法论齐全（拉新 + 裂变 + CAC 优化）、有从 0 到 1 经验、带小团队经历</b>；核心风险：<b>2023.09 至今 14 个月空档，最大团队 7 人与岗位 5-8 人边缘，直播/电商行业未覆盖</b>。</p>
+        <div class="match-badge mid editable">中</div>
+        <p class="match-summary editable">行业与客户面是对口的：9 年网安、金融政企客户、渠道从 0 做到 45 家都是实打实的动作。压住判断的是三件事：<b>增长全是百分比、2800 万没有口径说明</b>，含金量取决于任务基数与合同额/回款区分；<b>渠道与直销的贡献没有拆分</b>，换平台后客户资源能否平移未知；<b>管理只有 3 年 6 人</b>，从渠道工程师转管理，培养与淘汰案例缺失。区域总监岗要的是经营视角，不只是销售。</p>
       </div>
       <div class="match-dim">
-        <span class="md ok">增长方法论 · 达标</span>
-        <span class="md ok">从 0 到 1 经验 · 达标</span>
-        <span class="md ok">SQL / 数据敏感度 · 达标</span>
-        <span class="md ok">5 年增长经验（含空档） · 达标</span>
-        <span class="md part">带 5-8 人团队 · 部分（最大 7 人）</span>
-        <span class="md part">直播 / 电商行业 · 部分（电商只做运营）</span>
-        <span class="md gap">履历连续性 · 缺口（14 个月空档）</span>
+        <span class="md ok">职能方向 · 达标</span>
+        <span class="md ok">经验年限 · 达标</span>
+        <span class="md ok">行业背景 · 达标</span>
+        <span class="md ok">学历 · 达标</span>
+        <span class="md part">职级层级 · 部分</span>
+        <span class="md ok">区域市场 · 达标</span>
+        <span class="md part">管理经验 · 部分</span>
+        <span class="md part">协作形态 · 部分</span>
+        <span class="md part">业绩口径 · 部分</span>
+        <span class="md gap">客户资源平移 · 缺口</span>
       </div>
     </div>
   </section>
 
-
-  <!-- ===== 3 待考察点 ===== -->
-  
+  <!-- ===== 4 待考察点 ===== -->
   <section data-mod="checkpoints">
-    <div class="sec"><span class="no">CHECKPOINTS</span><h2>待考察点</h2><span class="hint">面试要验证什么 + 怎么验证</span></div>
+    <div class="sec"><span class="no">CHECKPOINTS</span><h2>待考察点</h2><span class="hint">三个判决性疑点 + 两处附带核验</span></div>
     <div class="card">
       <ul>
-        <li class="editable"><span class="tag orange">核心</span><b>真实管理权责</b>：触发信号 → 把"协调资源"说成"带团队"，说不出考核权与人事权，或团队成员都是自己面试招的但 HR 也参与很多。验证方式 → 先问汇报关系、考核权、人事权（招 / 汰），再追问一次亲自招人、一次劝退。</li>
-        <li class="editable"><span class="tag orange">核心</span><b>GMV 2400 万的经营质量</b>：触发信号 → 只报 GMV，说不清毛利、客单价、回本周期。验证方式 → 追问 GMV 里的客单价 / 毛利 / 补贴占比，以及这笔业务的 CAC / LTV。</li>
-        <li class="editable"><span class="tag red">红线</span><b>2023.09–至今 14 个月空档</b>：触发信号 → 只用"做了点个人项目"带过，说不出具体项目、投入产出、是否与原客户有往来。验证方式 → 按月回忆项目 + 投入 + 结果；有创业则看工商或合作合同；同时排查竞业风险。</li>
-        <li class="editable"><span class="tag blue">一般</span><b>教育 → 增长的转型质量</b>：触发信号 → 把"用户运营"和"增长"混为一谈，说不清 CAC / LTV / 漏斗模型的首次应用场景。验证方式 → 让其讲从电商运营到教培增长的关键一跳，以及第一次用增长思维做的事。</li>
+        <li class="editable"><span class="tag red" title="编辑模式下点击删除">疑点一</span><b>业绩数字的口径与含金量</b>：+28%/+15% 没有基数，2800 万没写是合同额还是回款 → Q1 直接对口径；如果他给不出任务数和区分口径，"连续两年超额"就只能按自述处理</li>
+        <li class="editable"><span class="tag red" title="编辑模式下点击删除">疑点二</span><b>大单是他的还是平台的</b>：1200 万城商行、600 万证券大单挂在总监头衔下，但可能是公司资源或渠道推的 → Q2 从头复盘一单；讲不出客户内部决策链就判平台型销售</li>
+        <li class="editable"><span class="tag red" title="编辑模式下点击删除">疑点三</span><b>换平台后资源怎么平移</b>：金融客户认泽安的产品还是认他这个人，渠道伙伴跟厂商走还是跟他走 → Q4 情境题让他自己拆；如果答案全是"平台带过来的"，区域总监的溢价就不成立</li>
+        <li class="editable"><span class="tag orange" title="编辑模式下点击删除">附带</span><b>管理成色</b>：3 年 6 人、无培养淘汰案例，从渠道工程师转管理 → Q3 验真实管理动作；人均产出与分工口径一并核</li>
+        <li class="editable"><span class="tag orange" title="编辑模式下点击删除">附带</span><b>在职看机会的动机</b>：业绩增长期在职看机会，且现薪未披露 → Q5 问动机与薪酬；若只是"离家近"类软动机，保留期存疑</li>
       </ul>
     </div>
   </section>
 
-
-  <!-- ===== 4 业务面问题清单（教学卡） ===== -->
-  
+  <!-- ===== 5 业务面问题清单 ===== -->
   <section data-mod="biz">
-    <div class="sec"><span class="no">BIZ</span><h2>业务面问题清单</h2><span class="hint">教学卡 · 先摸事实，再验能力 · 30 分钟</span></div>
+    <div class="sec"><span class="no">BIZ</span><h2>业务面问题清单</h2><span class="hint">必问 5 + 选问 2 · 30 分钟 · 疑点驱动</span></div>
     <div id="biz-list">
+
       <div class="qcard">
         <button class="del-btn" type="button" onclick="delCard(this)">删除</button>
-        <div class="qc-head"><span class="qc-num">Q1</span><span class="qc-type f editable">F 事实摸底</span><span class="qc-dim editable">考察维度：真实管理跨度与权责（管理三步法 1-2 步）</span></div>
-        <div class="qc-main"><span class="qc-label">主问题</span><p class="qc-question editable">您在教培和社区团购两段经历里都带过团队。方便具体说说各自带了多少人、是什么岗位、有没有考核权、招人辞退和费用审批的权限吗？</p></div>
-        <div class="qc-follow"><span class="qc-label">追问路径</span><div>            <p class="editable"><span class="skill-tag">[对口径]</span>简历里写「增长负责人」——这个头衔意味着您的考核是结果导向还是过程导向？谁给您打绩效？</p>
-            <p class="editable"><span class="skill-tag">[STAR 补问]</span>能不能讲一次您亲自招人的经历：招的什么岗位、花了多久、凭什么判断他合适？</p>
-            <p class="editable"><span class="skill-tag">[反例法]</span>有没有带得比较吃力、最后选择劝退的下属？方便讲讲当时是怎么谈的吗？</p>
-            <p class="editable"><span class="skill-tag">[递进追问]</span>您给下属定目标、做绩效评估吗？举一个具体例子。</p></div></div>
-        <div class="qc-reason"><span class="qc-label">设计原理</span><p class="editable">管理是这份简历的核心职责，但直接问「您怎么带 5-8 人」只会得到编造答案。先查清两段经历里的真实权责边界（汇报关系、考核权、人事权、预算权），再用招人与劝退两个真实事件验证。若这一步证实无人事权、直接下属不足 5 人，「带 5-8 人」即为硬缺口。</p></div>
-        <div class="qc-pair">
-          <div class="pair-card good-card"><span class="pair-tag">高分锚定</span><ul class="good">              <li class="editable">能清楚区分直接 / 间接下属与借用资源</li>
-              <li class="editable">有人事权或至少掌握实质考核权</li>
-              <li class="editable">招人与劝退各有一个完整案例，能说出判断标准</li></ul></div>
-          <div class="pair-card bad-card"><span class="pair-tag">红旗信号</span><ul class="bad">              <li class="editable">把「协调资源」说成「带团队」</li>
-              <li class="editable">说不出直接下属人数与汇报关系</li>
-              <li class="editable">招人、劝退都答「没有」或推给 HR</li></ul></div>
+        <div class="qc-head"><span class="qc-num">Q1</span><span class="qc-type f editable">F1 事实账本</span><span class="qc-pri">必问</span><span class="qc-dim editable">6′ · 客户盘子与口径</span></div>
+        <div class="qc-main"><span class="qc-label">主问题</span><p class="qc-question editable">先把您的盘子对一下：华东这片现在手上活跃的客户有哪些，3 家城商行和 2 家券商之外还有谁？2023 +28%、2024 +15% 的任务基数分别是多少，2800 万是合同额还是回款？</p></div>
+        <div class="qc-follow"><span class="qc-label">追问</span><div>
+          <p class="editable"><span class="skill-tag">[对口径]</span>2800 万里，您直销签的和渠道出货的各占多少？防火墙、终端、审计这几条产品线怎么分布？</p>
+          <p class="editable"><span class="skill-tag">[可交付物]</span>去年签的 top3 客户请点名：单位、金额、您在里面的角色。</p>
+          <p class="editable"><span class="skill-tag">[对口径]</span>+28% 那年任务定的是多少？谁定的？实际完成回款多少？</p>
+          <p class="editable"><span class="skill-tag">[机制追问]</span>金融客户采购走预算还是走信创目录？城商行的决策链里谁管技术选型？</p>
+        </div></div>
+        <p class="qc-know editable"><b>听完该知道</b>盘子是真实经营出来的，还是百分比包装出来的。</p>
+        <div class="qc-judge">
+        <div class="qc-branch"><span class="qc-label">判定与接法</span><div>
+            <p class="editable"><span class="br-dir deep">往深</span><span>任务数、口径、top3 客户一次说清 → 数字可信，往深挖"哪个客户是您从零开发的"</span></p>
+            <p class="editable"><span class="br-dir side">往侧</span><span>只讲百分比、说不出客户名单 → 改问"那 2800 万里您个人贡献的单子能报几单"，把口径缺口记下来</span></p>
+            <p class="editable"><span class="br-dir stop">往短</span><span>把渠道出货当个人直销、口径反复换 → 记"数字自述化"，转 Q2 用单笔项目验</span></p>
+          </div></div>
+          <div class="qc-pair">
+            <div class="pair-card good-card"><span class="pair-tag">高分锚定</span><ul class="good"><li class="editable">任务基数与完成口径一次说清</li><li class="editable">top3 客户点名到单位与金额</li><li class="editable">直销与渠道分得开</li><li class="editable">讲得出金融客户采购机制</li></ul></div>
+            <div class="pair-card bad-card"><span class="pair-tag">红旗信号</span><ul class="bad"><li class="editable">只有百分比没有基数</li><li class="editable">合同额与回款混着说</li><li class="editable">top3 说不出具体单位</li><li class="editable">渠道出货说成直销</li></ul></div>
+          </div>
         </div>
       </div>
 
       <div class="qcard">
         <button class="del-btn" type="button" onclick="delCard(this)">删除</button>
-        <div class="qc-head"><span class="qc-num">Q2</span><span class="qc-type f editable">F 事实摸底</span><span class="qc-dim editable">考察维度：关键数字的构成（口径核验）</span></div>
-        <div class="qc-main"><span class="qc-label">主问题</span><p class="qc-question editable">简历里三组关键数字我想对一下口径：教培 2021 年新增用户 320 万、社区团购 GMV 月均 2400 万、裂变单月 60 万。方便分别说说构成吗——320 万里裂变贡献多少、GMV 里毛利和补贴占比多少？</p></div>
-        <div class="qc-follow"><span class="qc-label">追问路径</span><div>            <p class="editable"><span class="skill-tag">[对口径]</span>320 万的获客成本是 31 元——这个口径含不含老客回流？补贴和渠道分成在不在里面？</p>
-            <p class="editable"><span class="skill-tag">[SMART 校验]</span>月均 GMV 2400 万里，峰值月份到过多少？淡季掉到过多少？</p>
-            <p class="editable"><span class="skill-tag">[漏斗追问]</span>60 万裂变是哪一个月？触发了什么事件或活动？</p></div></div>
-        <div class="qc-reason"><span class="qc-label">设计原理</span><p class="editable">数字是简历的核心卖点，也最容易口径注水。让他自己拆构成，既验证真实性，也为后面的情境题提供事实底座——数字拆不开，后面的深挖全部悬空。</p></div>
-        <div class="qc-pair">
-          <div class="pair-card good-card"><span class="pair-tag">高分锚定</span><ul class="good">              <li class="editable">主动拆渠道与毛利结构</li>
-              <li class="editable">GMV 有峰谷波动，不是单调</li>
-              <li class="editable">能说清裂变触发事件与条件</li></ul></div>
-          <div class="pair-card bad-card"><span class="pair-tag">红旗信号</span><ul class="bad">              <li class="editable">只重复总数，拆不开结构</li>
-              <li class="editable">GMV 不含补贴和物流成本</li>
-              <li class="editable">说不清裂变峰值发生了什么</li></ul></div>
+        <div class="qc-head"><span class="qc-num">Q2</span><span class="qc-type s editable">S 成功要素</span><span class="qc-pri">必问</span><span class="qc-dim editable">7′ · 1200 万那一单</span></div>
+        <div class="qc-main"><span class="qc-label">主问题</span><p class="qc-question editable">挑您亲自操盘的某城商行全网安全改造 1200 万那一单，从头讲一遍：商机怎么来的、行里决策链上有谁、竞争到了什么程度、您的关键动作是什么？</p></div>
+        <div class="qc-follow"><span class="qc-label">追问</span><div>
+          <p class="editable"><span class="skill-tag">[漏斗追问]</span>这个商机是您挖的，还是行里主动找上门、或渠道伙伴递过来的？最初信息源是谁？</p>
+          <p class="editable"><span class="skill-tag">[对口径]</span>科技部、风险部、采购这几条线谁管技术、谁管商务？您分别怎么打的？</p>
+          <p class="editable"><span class="skill-tag">[对抗验证]</span>当时对手是谁？他们强在哪？您靠什么锁定？（问打法，不问对方报价）</p>
+          <p class="editable"><span class="skill-tag">[角色拆解]</span>这单您是主导还是配合？售前资源是谁派的？渠道在里面的角色是什么？</p>
+          <p class="editable"><span class="skill-tag">[机制追问]</span>分几期验收？质保金压了多久？现在续保了吗？</p>
+        </div></div>
+        <p class="qc-know editable"><b>听完该知道</b>他是开拓型销售，还是公司资源与渠道推着走的平台型销售。</p>
+        <div class="qc-judge">
+        <div class="qc-branch"><span class="qc-label">判定与接法</span><div>
+            <p class="editable"><span class="br-dir deep">往深</span><span>信息源、决策链到人、对手取舍讲得清 → 真操盘过，压一层"这单里最难的一步是什么"</span></p>
+            <p class="editable"><span class="br-dir side">往侧</span><span>只讲产品方案不讲人与过程 → 换 600 万证券 DLP 再验一次；两单都空则判平台型</span></p>
+            <p class="editable"><span class="br-dir stop">往短</span><span>把渠道单说成个人直销、角色反复修正 → 记疑点，转 Q3，不再耗时间</span></p>
+          </div></div>
+          <div class="qc-pair">
+            <div class="pair-card good-card"><span class="pair-tag">高分锚定</span><ul class="good"><li class="editable">商机来源具体到信息源</li><li class="editable">决策链能落到人与分歧点</li><li class="editable">讲得出与对手的取舍</li><li class="editable">验收与质保金有数</li></ul></div>
+            <div class="pair-card bad-card"><span class="pair-tag">红旗信号</span><ul class="bad"><li class="editable">全程"我们"没有"我"</li><li class="editable">讲不出行里决策角色</li><li class="editable">质保金与续保无概念</li><li class="editable">渠道角色说不清</li></ul></div>
+          </div>
         </div>
       </div>
 
       <div class="qcard">
         <button class="del-btn" type="button" onclick="delCard(this)">删除</button>
-        <div class="qc-head"><span class="qc-num">Q3</span><span class="qc-type s editable">S 成功要素</span><span class="qc-dim editable">考察维度：从 0 到 1 的增长能力（成功要素 A）</span></div>
-        <div class="qc-main"><span class="qc-label">主问题</span><p class="qc-question editable">2022 年社区团购 GMV 从 0 做到月均 2400 万，只用了 17 个月。能不能请您从第一个月讲起——当时团队什么样、第一个月的 GMV 是多少、哪几个动作对结果贡献最大？</p></div>
-        <div class="qc-follow"><span class="qc-label">追问路径</span><div>            <p class="editable"><span class="skill-tag">[亮点深挖]</span>第一个月是多少 GMV？主要靠什么拉起来的（渠道 / 活动 / 补贴）？</p>
-            <p class="editable"><span class="skill-tag">[漏斗追问]</span>增长过程中卡过最大的坎是什么？您具体动了哪几个杠杆把 GMV 拉上来的？</p>
-            <p class="editable"><span class="skill-tag">[对抗验证]</span>如果换一位也做过社区团购的增长负责人，这单能成吗？您觉得自己不可替代的地方在哪？</p></div></div>
-        <div class="qc-reason"><span class="qc-label">设计原理</span><p class="editable">锚定 Q1 已摸清的管理权和 Q2 的 GMV 口径事实。从 0 到 1 是候选人最强的一段，也是验证增长方法论（产品 / 渠道 / 补贴 / 拉新）最干净的场景。</p></div>
-        <div class="qc-pair">
-          <div class="pair-card good-card"><span class="pair-tag">高分锚定</span><ul class="good">              <li class="editable">能说清 GMV 爬升曲线与对应动作</li>
-              <li class="editable">能说出产品、渠道、补贴中的具体杠杆</li>
-              <li class="editable">能区分自己独有的判断与动作</li></ul></div>
-          <div class="pair-card bad-card"><span class="pair-tag">红旗信号</span><ul class="bad">              <li class="editable">只说「做了很多事」，说不出具体动作</li>
-              <li class="editable">全部归因于平台和供给</li>
-              <li class="editable">说不清哪部分是自己独有的</li></ul></div>
+        <div class="qc-head"><span class="qc-num">Q3</span><span class="qc-type s editable">S 成功要素</span><span class="qc-pri">必问</span><span class="qc-dim editable">6′ · 6 人团队怎么带</span></div>
+        <div class="qc-main"><span class="qc-label">主问题</span><p class="qc-question editable">您 2021 年从行业销售经理转的区域总监，现在直接带 6 个人。讲讲这 6 个人怎么分工、您怎么带——招过人吗，带出来过谁？</p></div>
+        <div class="qc-follow"><span class="qc-label">追问</span><div>
+          <p class="editable"><span class="skill-tag">[STAR 补问]</span>举一个您带出来的人：来的时候什么水平，您怎么带，现在能独立扛多少？</p>
+          <p class="editable"><span class="skill-tag">[反例法]</span>淘汰过人吗？标准是什么，当时怎么谈的？</p>
+          <p class="editable"><span class="skill-tag">[对口径]</span>6 个人的指标怎么拆？人均产出是多少？和您接手时比呢？</p>
+          <p class="editable"><span class="skill-tag">[漏斗追问]</span>您简历里写的台账和 commit/forecast 对账，实际怎么运作？周会开成什么样？</p>
+        </div></div>
+        <p class="qc-know editable"><b>听完该知道</b>他是教练型管理者，还是"6 个销拓展汇报给一个总监"的名头型管理。</p>
+        <div class="qc-judge">
+        <div class="qc-branch"><span class="qc-label">判定与接法</span><div>
+            <p class="editable"><span class="br-dir deep">往深</span><span>讲得出具体的人、培养周期和独立产出 → 往深挖"您不在的时候他们自己签过什么"</span></p>
+            <p class="editable"><span class="br-dir side">往侧</span><span>只能讲分工与流程、讲不出人 → 改问"6 个人去年各自完成多少"，用数字反推管理真实性</span></p>
+            <p class="editable"><span class="br-dir stop">往短</span><span>台账对账讲不出实际运作 → 记"管理偏名头"，转 Q4</span></p>
+          </div></div>
+          <div class="qc-pair">
+            <div class="pair-card good-card"><span class="pair-tag">高分锚定</span><ul class="good"><li class="editable">培养案例到具体的人</li><li class="editable">淘汰有过且标准明确</li><li class="editable">人均产出口径清楚</li><li class="editable">台账运作讲得出细节</li></ul></div>
+            <div class="pair-card bad-card"><span class="pair-tag">红旗信号</span><ul class="bad"><li class="editable">只有分工没有人</li><li class="editable">从未招人也未淘汰</li><li class="editable">指标全平摊</li><li class="editable">台账只是名词</li></ul></div>
+          </div>
         </div>
       </div>
 
       <div class="qcard">
         <button class="del-btn" type="button" onclick="delCard(this)">删除</button>
-        <div class="qc-head"><span class="qc-num">Q4</span><span class="qc-type s editable">S 成功要素</span><span class="qc-dim editable">考察维度：裂变与拉新的可复制性（成功要素 A）</span></div>
-        <div class="qc-main"><span class="qc-label">主问题</span><p class="qc-question editable">您搭建的裂变体系单月最高带来 60 万新增，教培拉新 320 万。方便讲讲这个裂变体系的核心机制是什么？哪些是产品层面的改动、哪些是运营层面的节奏？</p></div>
-        <div class="qc-follow"><span class="qc-label">追问路径</span><div>            <p class="editable"><span class="skill-tag">[对口径]</span>这个体系迁移到教育品类时做了哪些调整？跟社区团购有差异吗？</p>
-            <p class="editable"><span class="skill-tag">[反例法]</span>有没有试过迁移到别的渠道或品类，效果不理想的？方便说说原因吗？</p>
-            <p class="editable"><span class="skill-tag">[递进追问]</span>从 0 到 1 搭建这个体系花了多久？踩了哪些坑？</p></div></div>
-        <div class="qc-reason"><span class="qc-label">设计原理</span><p class="editable">锚定 Q2 已确认的裂变口径。裂变是跨品类可迁移的增长方法，比单点的社区团购案例更能预测候选人在新业务上的适配度。</p></div>
-        <div class="qc-pair">
-          <div class="pair-card good-card"><span class="pair-tag">高分锚定</span><ul class="good">              <li class="editable">能说清核心机制（产品层 / 运营层 / 激励层）</li>
-              <li class="editable">能说出跨品类迁移的差异与调整</li>
-              <li class="editable">有踩坑和迭代的故事</li></ul></div>
-          <div class="pair-card bad-card"><span class="pair-tag">红旗信号</span><ul class="bad">              <li class="editable">只说「办了活动」，说不出机制</li>
-              <li class="editable">全靠补贴堆出来</li>
-              <li class="editable">迁移效果差但说不清原因</li></ul></div>
+        <div class="qc-head"><span class="qc-num">Q4</span><span class="qc-type c editable">C 情境前瞻</span><span class="qc-pri">必问</span><span class="qc-dim editable">6′ · 换平台打法怎么改</span></div>
+        <div class="qc-main"><span class="qc-label">主问题</span><p class="qc-question editable">换个角度看：我们平台产品线比泽安全，但金融行业的品牌积淀弱一些，且渠道政策更严。您在泽安那套"20 到 45 家渠道 + 金融直销"的打法搬过来，哪些能直接用，哪些必须改？</p></div>
+        <div class="qc-follow"><span class="qc-label">追问</span><div>
+          <p class="editable"><span class="skill-tag">[假设法]</span>那 3 家城商行和 2 家券商，他们认的是泽安的产品还是您这个人？您走之后，这几单还跟得住吗？</p>
+          <p class="editable"><span class="skill-tag">[对口径]</span>45 家渠道伙伴里，跟您个人走的有几家？跟厂商品牌走的呢？</p>
+          <p class="editable"><span class="skill-tag">[情境模拟]</span>品牌弱的平台打城商行，第一年您怎么排优先级——先啃新客户还是先换存量？</p>
+          <p class="editable"><span class="skill-tag">[SMART 校验]</span>第一年您的渠道和直销目标怎么定？各占多少，怎么考核？</p>
+        </div></div>
+        <p class="qc-know editable"><b>听完该知道</b>他的资源是"认人"还是"认平台"，换平台后要重建多少。</p>
+        <div class="qc-judge">
+        <div class="qc-branch"><span class="qc-label">判定与接法</span><div>
+            <p class="editable"><span class="br-dir deep">往深</span><span>能拆出"哪些跟我走、哪些得重建"→ 资源清醒，压一层"第一家您打算怎么开场"</span></p>
+            <p class="editable"><span class="br-dir side">往侧</span><span>说"客户都是我的关系" → 改问"泽安知道您在看机会吗？这些关系合规吗"，把平移风险记下来</span></p>
+            <p class="editable"><span class="br-dir stop">往短</span><span>打法整套照搬、没有优先级 → 迁移判缺口，转 Q5 收尾</span></p>
+          </div></div>
+          <div class="qc-pair">
+            <div class="pair-card good-card"><span class="pair-tag">高分锚定</span><ul class="good"><li class="editable">分得清认人与认平台</li><li class="editable">打法有取舍有优先级</li><li class="editable">渠道直销目标分开设</li><li class="editable">主动提合规边界</li></ul></div>
+            <div class="pair-card bad-card"><span class="pair-tag">红旗信号</span><ul class="bad"><li class="editable">把公司资源全说成个人关系</li><li class="editable">打法整套平移不改</li><li class="editable">回避竞业与保密问题</li><li class="editable">第一年目标拍脑袋</li></ul></div>
+          </div>
         </div>
       </div>
 
       <div class="qcard">
         <button class="del-btn" type="button" onclick="delCard(this)">删除</button>
-        <div class="qc-head"><span class="qc-num">Q5</span><span class="qc-type s editable">S 成功要素</span><span class="qc-dim editable">考察维度：团队建设从 4 人到 7 人（成功要素 C）</span></div>
-        <div class="qc-main"><span class="qc-label">主问题</span><p class="qc-question editable">2020 年您从经理晋升负责人、带 4 人，后来到社区团购带 7 人。能不能聊聊您是怎么把这两个团队从 0 搭起来的？招聘节奏、岗位配比、怎么判断一个人合适？</p></div>
-        <div class="qc-follow"><span class="qc-label">追问路径</span><div>            <p class="editable"><span class="skill-tag">[STAR 补问]</span>团队里最能打的一位，是您招的还是他自己进来的？为什么他最能打？</p>
-            <p class="editable"><span class="skill-tag">[反例法]</span>有没有招错人、带来损失的经历？方便说说当时怎么处理的？</p>
-            <p class="editable"><span class="skill-tag">[递进追问]</span>7 人团队现在还在一起吗？留下来的几个您觉得关键在什么地方？</p></div></div>
-        <div class="qc-reason"><span class="qc-label">设计原理</span><p class="editable">锚定 Q1 已摸的真实权责边界。两段带团队经历是管理岗位的核心证据，既验证管理能力本身，也印证 Q1 里关于人事权的回答是否一致。</p></div>
-        <div class="qc-pair">
-          <div class="pair-card good-card"><span class="pair-tag">高分锚定</span><ul class="good">              <li class="editable">能说清招聘节奏与岗位配比</li>
-              <li class="editable">有一个成功招人的完整故事</li>
-              <li class="editable">有踩坑和处理案例</li></ul></div>
-          <div class="pair-card bad-card"><span class="pair-tag">红旗信号</span><ul class="bad">              <li class="editable">只说「团队挺好」，说不出具体人或事</li>
-              <li class="editable">团队都是现成的，自己没招过</li>
-              <li class="editable">招错人也没有处理</li></ul></div>
+        <div class="qc-head"><span class="qc-num">Q5</span><span class="qc-type m editable">M 动机收尾</span><span class="qc-pri">必问</span><span class="qc-dim editable">5′ · 在职为什么看机会</span></div>
+        <div class="qc-main"><span class="qc-label">主问题</span><p class="qc-question editable">您在泽安业绩连续两年增长，为什么这时候看机会？换到我们这里，您最想拿到的是什么？</p></div>
+        <div class="qc-follow"><span class="qc-label">追问</span><div>
+          <p class="editable"><span class="skill-tag">[递进追问]</span>是泽安发生了什么——区域调整、产品线收缩，还是您的上升空间到头了？</p>
+          <p class="editable"><span class="skill-tag">[假设法]</span>如果留下的 offer 和您预期有差距，什么条件下您会拒绝我们？</p>
+          <p class="editable"><span class="skill-tag">[对口径]</span>您现在的收入结构是多少？我们岗位 20-35K 加提成，和现包比怎么补？</p>
+          <p class="editable"><span class="skill-tag">[SMART 校验]</span>手上还有几个在谈的机会？都到什么阶段？如果同时拿 offer，您怎么选？</p>
+        </div></div>
+        <p class="qc-know editable"><b>听完该知道</b>动机是明确的职业诉求，还是"骑驴找马"。</p>
+        <div class="qc-judge">
+        <div class="qc-branch"><span class="qc-label">判定与接法</span><div>
+            <p class="editable"><span class="br-dir deep">往深</span><span>动机具体（平台、产品线、职级）且与履历一致 → 往深挖"您觉得第一年做成什么样算成功"</span></p>
+            <p class="editable"><span class="br-dir side">往侧</span><span>只说"想看看机会" → 改问"泽安领导知不知道您在看"，把被动因素挖出来</span></p>
+            <p class="editable"><span class="br-dir stop">往短</span><span>薪酬无弹性、动机含糊 → 记"保留期风险"，把岗位约束讲清后收尾</span></p>
+          </div></div>
+          <div class="qc-pair">
+            <div class="pair-card good-card"><span class="pair-tag">高分锚定</span><ul class="good"><li class="editable">动机具体到平台与产品线</li><li class="editable">主动谈薪酬结构与底线</li><li class="editable">在谈机会坦白且阶段清楚</li><li class="editable">留与走的标准说得清</li></ul></div>
+            <div class="pair-card bad-card"><span class="pair-tag">红旗信号</span><ul class="bad"><li class="editable">"多看看总没坏处"</li><li class="editable">回避谈钱</li><li class="editable">在谈机会说不清阶段</li><li class="editable">全部归因外推</li></ul></div>
+          </div>
         </div>
       </div>
 
       <div class="qcard">
         <button class="del-btn" type="button" onclick="delCard(this)">删除</button>
-        <div class="qc-head"><span class="qc-num">Q6</span><span class="qc-type c editable">C 情境前瞻</span><span class="qc-dim editable">考察维度：经营意识与 P&L 视角（成功要素 B）</span></div>
-        <div class="qc-main"><span class="qc-label">主问题</span><p class="qc-question editable">假设您接手上海的这个岗位：月均投放预算 200 万、团队 5-8 人、目标 12 个月内拉新 200 万、保持 CAC 在 35 以内。前 90 天您怎么排？请按月说说动作，以及判断是否继续投入的指标？</p></div>
-        <div class="qc-follow"><span class="qc-label">追问路径</span><div>            <p class="editable"><span class="skill-tag">[情境模拟]</span>如果第 90 天发现按现有打法 CAC 只能降到 45，您会先砍哪块、加哪块？</p>
-            <p class="editable"><span class="skill-tag">[假设法]</span>如果公司把投放预算砍到 100 万、目标不变，您怎么取舍？优先保拉新还是保 CAC？</p>
-            <p class="editable"><span class="skill-tag">[SMART 校验]</span>90 天结束时，用哪个数字证明「局面打开了」？</p></div></div>
-        <div class="qc-reason"><span class="qc-label">设计原理</span><p class="editable">锚定 Q2 的 GMV / 毛利事实和 Q3 的增长打法。高级增长经理和增长负责人的核心差别是经营：预算拆解、资源排序、止损判断。给死约束能逼出真实取舍，而不是口号。</p></div>
-        <div class="qc-pair">
-          <div class="pair-card good-card"><span class="pair-tag">高分锚定</span><ul class="good">              <li class="editable">能按月拆解：测渠道 / 定模型 / 跑预算分配</li>
-              <li class="editable">有明确止损线（CAC / 留存 / LTV）</li>
-              <li class="editable">预算砍半时能优先保一条主线</li></ul></div>
-          <div class="pair-card bad-card"><span class="pair-tag">红旗信号</span><ul class="bad">              <li class="editable">上来就是「全渠道一起投」</li>
-              <li class="editable">只承诺完成，不给拆解</li>
-              <li class="editable">把经营问题推给产品或品牌</li></ul></div>
+        <div class="qc-head"><span class="qc-num">Q6</span><span class="qc-type f editable">F2 机制探针</span><span class="qc-pri opt">选问</span><span class="qc-dim editable">4′ · 回款与续保口径</span></div>
+        <div class="qc-main"><span class="qc-label">主问题</span><p class="qc-question editable">几个数字再对一下：2800 万是签单口径还是到账口径？分几期？目前逾期有多少？您简历里没提续保——现有客户的续保率大概什么水平？</p></div>
+        <div class="qc-follow"><span class="qc-label">追问</span><div>
+          <p class="editable"><span class="skill-tag">[对口径]</span>城商行 1200 万那单分几期验收？质保金压了多久，现在结了吗？</p>
+          <p class="editable"><span class="skill-tag">[机制追问]</span>银行客户的安全预算是年度的还是项目制的？续保怎么做进预算？</p>
+          <p class="editable"><span class="skill-tag">[反例法]</span>有没有客户到期没续的？当时为什么？</p>
+        </div></div>
+        <p class="qc-know editable"><b>听完该知道</b>他是管经营回款的人，还是只管签单的人。</p>
+        <div class="qc-judge">
+        <div class="qc-branch"><span class="qc-label">判定与接法</span><div>
+            <p class="editable"><span class="br-dir deep">往深</span><span>回款与续保口径分得开 → 真管经营，压一层"最拖的那个客户您怎么催的"</span></p>
+            <p class="editable"><span class="br-dir stop">往短</span><span>回款"公司统一收"、续保没概念 → 判"只管签单"，记录后转 Q5</span></p>
+          </div></div>
+          <div class="qc-pair">
+            <div class="pair-card good-card"><span class="pair-tag">高分锚定</span><ul class="good"><li class="editable">签单与到账分开讲</li><li class="editable">质保金与账期有数</li><li class="editable">续保说得出做法</li></ul></div>
+            <div class="pair-card bad-card"><span class="pair-tag">红旗信号</span><ul class="bad"><li class="editable">回款一问三不知</li><li class="editable">把出货当成交</li><li class="editable">续保全靠公司</li></ul></div>
+          </div>
         </div>
       </div>
 
       <div class="qcard">
         <button class="del-btn" type="button" onclick="delCard(this)">删除</button>
-        <div class="qc-head"><span class="qc-num">Q7</span><span class="qc-type c editable">C 情境前瞻</span><span class="qc-dim editable">考察维度：资源配置与取舍（成功要素 B）</span></div>
-        <div class="qc-main"><span class="qc-label">主问题</span><p class="qc-question editable">岗位要求和产品、数据、市场三方紧密协作，但实际资源总是有限。如果数据团队同时服务您和品牌，给您的支持只够做一件事——要么补一个转化漏斗、要么做 A/B 实验平台，您先让他们做哪件？为什么？</p></div>
-        <div class="qc-follow"><span class="qc-label">追问路径</span><div>            <p class="editable"><span class="skill-tag">[情境模拟]</span>如果您选择先做漏斗，但品牌那边已经在排同一个数据资源了，您怎么协调？</p>
-            <p class="editable"><span class="skill-tag">[反例法]</span>有没有您主动放弃过一个项目或一个渠道？判断标准是什么？</p>
-            <p class="editable"><span class="skill-tag">[递进追问]</span>您日常怎么和产品、市场对齐节奏？有没有固定机制？</p></div></div>
-        <div class="qc-reason"><span class="qc-label">设计原理</span><p class="editable">锚定 Q1 的管理权责和 Q6 的预算事实。成熟期岗位的日常压力就是跨团队协作的资源争抢——这题测的是协作能力和优先级判断，而不是增长技能本身。</p></div>
-        <div class="qc-pair">
-          <div class="pair-card good-card"><span class="pair-tag">高分锚定</span><ul class="good">              <li class="editable">能说清优先级判断标准（影响面 / 紧迫性 / 投入产出）</li>
-              <li class="editable">有跨团队协作机制（周会 / 看板 / SLA）</li>
-              <li class="editable">能说出放弃决策</li></ul></div>
-          <div class="pair-card bad-card"><span class="pair-tag">红旗信号</span><ul class="bad">              <li class="editable">「都要」，拒绝排序</li>
-              <li class="editable">只靠个人交情协调</li>
-              <li class="editable">没有固定协作机制</li></ul></div>
+        <div class="qc-head"><span class="qc-num">Q7</span><span class="qc-type r editable">R 风险验证</span><span class="qc-pri opt">选问</span><span class="qc-dim editable">4′ · 集成商角色与边界</span></div>
+        <div class="qc-main"><span class="qc-label">主问题</span><p class="qc-question editable">您在睿数时做的是政务云项目里 300 万的厂商侧合同，总包是集成商。那类项目里，参数是谁主导的？跟集成商合作，您的动作跟纯直销有什么不一样？</p></div>
+        <div class="qc-follow"><span class="qc-label">追问</span><div>
+          <p class="editable"><span class="skill-tag">[角色拆解]</span>集成商主导的项目，您能影响到什么程度——入围、参数，还是只是供货？</p>
+          <p class="editable"><span class="skill-tag">[假设法]</span>如果总包指定要别家产品，您怎么办？</p>
+          <p class="editable"><span class="skill-tag">[对口径]</span>睿数那段年均 1500 万里，类似集成商配合的单子占多少？</p>
+        </div></div>
+        <p class="qc-know editable"><b>听完该知道</b>他在"厂商-集成商"两种角色里的实际控盘能力。</p>
+        <div class="qc-judge">
+        <div class="qc-branch"><span class="qc-label">判定与接法</span><div>
+            <p class="editable"><span class="br-dir deep">往深</span><span>说得出参数博弈与角色差异 → 往深挖"被集成商甩掉过吗，后来怎么补的"</span></p>
+            <p class="editable"><span class="br-dir stop">往短</span><span>只当"供货方"无控盘动作 → 记"集成商角色偏弱"，转 Q5 收尾</span></p>
+          </div></div>
+          <div class="qc-pair">
+            <div class="pair-card good-card"><span class="pair-tag">高分锚定</span><ul class="good"><li class="editable">参数博弈有具体案例</li><li class="editable">两种角色动作分得清</li><li class="editable">占比给得出数</li></ul></div>
+            <div class="pair-card bad-card"><span class="pair-tag">红旗信号</span><ul class="bad"><li class="editable">只送货不控盘</li><li class="editable">角色差异讲不清</li><li class="editable">占比含糊</li></ul></div>
+          </div>
         </div>
       </div>
 
-      <div class="qcard">
-        <button class="del-btn" type="button" onclick="delCard(this)">删除</button>
-        <div class="qc-head"><span class="qc-num">Q8</span><span class="qc-type r editable">R 风险缺口</span><span class="qc-dim editable">考察维度：履历连续性（14 个月空档）</span></div>
-        <div class="qc-main"><span class="qc-label">主问题</span><p class="qc-question editable">简历里 2023.09 到现在是 14 个月的空档。这段时间对您来说是家庭安排、创业尝试、还是休息充电？方便按月回忆一下吗？</p></div>
-        <div class="qc-follow"><span class="qc-label">追问路径</span><div>            <p class="editable"><span class="skill-tag">[时间线验证]</span>空档期您的社保、个税由哪家单位缴纳？如果是个人项目，有没有实际投入和产出？</p>
-            <p class="editable"><span class="skill-tag">[对口径]</span>有没有以顾问、合作、分包等形式，和原来的公司或客户发生过业务往来？</p>
-            <p class="editable"><span class="skill-tag">[假设法]</span>如果这段经历里有不方便公开的部分，您希望我们怎么理解它？</p></div></div>
-        <div class="qc-reason"><span class="qc-label">设计原理</span><p class="editable">14 个月的空档在 5 年增长经验的岗位上是核心疑点，必须核清。中性框架（给选项）+ 按月追问 + 佐证要求，既能拿到真实信息，也避免候选人因防御而编造；同时排查竞业与合规风险。</p></div>
-        <div class="qc-pair">
-          <div class="pair-card good-card"><span class="pair-tag">高分锚定</span><ul class="good">              <li class="editable">按月能说清、有具体项目和结果，时间线自洽</li>
-              <li class="editable">空档有明确原因并愿意提供佐证</li>
-              <li class="editable">主动说明与原客户的边界</li></ul></div>
-          <div class="pair-card bad-card"><span class="pair-tag">红旗信号</span><ul class="bad">              <li class="editable">时间线模糊矛盾，拒绝佐证</li>
-              <li class="editable">一句「休息」带过，追问后改口或不耐烦</li>
-              <li class="editable">空档期实际在给同行或客户做事却隐瞒</li></ul></div>
-        </div>
-      </div>
-
-      <div class="qcard">
-        <button class="del-btn" type="button" onclick="delCard(this)">删除</button>
-        <div class="qc-head"><span class="qc-num">Q9</span><span class="qc-type m editable">M 动机收尾</span><span class="qc-dim editable">考察维度：动机与稳定性（收尾 · 双向选择）</span></div>
-        <div class="qc-main"><span class="qc-label">主问题</span><p class="qc-question editable">您在增长赛道上已经跑了 7 年，从电商运营到教培增长、再到社区团购增长负责人。三次跨行业的选择背后，您怎么看自己这几年的成长？为什么现在想回到电商行业的高级增长经理岗位？未来 3 年您希望自己在这里做成什么样？</p></div>
-        <div class="qc-follow"><span class="qc-label">追问路径</span><div>            <p class="editable"><span class="skill-tag">[亮点深挖]</span>这三段里您觉得最有成就感的是哪一段？为什么离开它的时候没能把它带在身边？</p>
-            <p class="editable"><span class="skill-tag">[对抗验证]</span>如果给您的投放预算比您过去最高还加 30%，您第一反应是什么？</p>
-            <p class="editable"><span class="skill-tag">[假设法]</span>如果 6 个月后公司要您从上海调去杭州或广州，您怎么考虑？</p></div></div>
-        <div class="qc-reason"><span class="qc-label">设计原理</span><p class="editable">收尾看动机真实性与期望可管理性。用「预算 +30%」测抗压与自我评估，用「异地调动」测稳定性承诺，避免入职后因预期不符快速流失。</p></div>
-        <div class="qc-pair">
-          <div class="pair-card good-card"><span class="pair-tag">高分锚定</span><ul class="good">              <li class="editable">动机指向「把一份增长事做透」，而非单纯薪资</li>
-              <li class="editable">对高预算先问资源口径，再谈打法</li>
-              <li class="editable">对异地调动有清晰安排和条件</li></ul></div>
-          <div class="pair-card bad-card"><span class="pair-tag">红旗信号</span><ul class="bad">              <li class="editable">动机只说「离家近、稳定」</li>
-              <li class="editable">对任何目标都一口答应</li>
-              <li class="editable">对调动含糊其辞或明显抗拒</li></ul></div>
-        </div>
-      </div></div>
-    <button class="add-btn" type="button" onclick="addCard('biz')">+ 添加业务面问题卡</button>
+    </div>
+    <button class="add-btn" type="button" onclick="addCard('biz')">+ 添加问题卡</button>
   </section>
 
-
-  <!-- ===== 5 HR面问题清单 ===== -->
-  
+  <!-- ===== 6 HR面问题清单（模板模式·四段） ===== -->
   <section data-mod="hr">
-    <div class="sec"><span class="no">HR</span><h2>HR面问题清单</h2><span class="hint">自由题组 · 8 题 · 约 30 分钟</span></div>
+    <div class="sec"><span class="no">HR</span><h2>HR面问题清单</h2><span class="hint">结构化模板 · 四段 · 30 分钟 · 前置已沟通，重点在核口径</span></div>
     <div id="hr-list">
+
       <div class="hrsec">
-        <div class="hr-head"><span class="hn">一</span><h3 class="editable">履历与空档核实</h3></div>
-        <div class="hr-body"><ul>            <li class="editable">请提供 2023.09 至今的时间线说明与任一佐证：社保、个税、合作合同或创业主体。</li>
-            <li class="editable">逐段确认三段经历的入离职月份、职位名称、汇报对象与团队规模。</li>
-            <li class="editable">学历核验：市场营销本科是否为全日制、学信网可查。</li></ul><span class="purpose">目的：硬信息先核真。空档期是本次最大疑点，HR 负责拿到材料，业务面负责判断业务解释是否成立，两边不重复。</span></div>
+        <button class="del-btn" type="button" onclick="delCard(this)">删除</button>
+        <div class="hr-head"><span class="hn">一</span><h3 class="editable">身份与履历核验（防口径漂移）</h3></div>
+        <div class="hr-body">
+          <ul>
+            <li class="editable">履历：三段起止（2013.07 / 2017.03 / 2021.06）与离职性质逐段确认；无空档，是否属实？</li>
+            <li class="editable">职级：泽安"华东区域销售总监"的任命范围与汇报线；6 人团队的编制是实编还是虚线？</li>
+            <li class="editable">项目归属：1200 万、600 万项目是个人主导还是团队/公司资源？与业务面口径是否一致？</li>
+            <li class="editable">证明人：泽安现任上级或 HR、睿数时任上级各一位；离职后与前雇主的客户往来是否有限制。</li>
+          </ul>
+          <span class="purpose">目的：把"自述口径"变成可背调的事实，尤其管理编制与大单归属</span>
+        </div>
       </div>
 
       <div class="hrsec">
-        <div class="hr-head"><span class="hn">二</span><h3 class="editable">离职动因与职业选择</h3></div>
-        <div class="hr-body"><ul>            <li class="editable">您为什么离开教培公司？离开时最不满意的是什么？</li>
-            <li class="editable">当初为什么从电商运营转教培增长？从教培又去社区团购又是怎么想的？</li>
-            <li class="editable">这三次选择背后，您判断一份工作的标准是什么？</li></ul><span class="purpose">目的：看动因是「被推着走」还是「主动选择」。连续跨了三个行业，判断其职业决策是否围绕能力积累，而非只看短期收入。</span></div>
+        <button class="del-btn" type="button" onclick="delCard(this)">删除</button>
+        <div class="hr-head"><span class="hn">二</span><h3 class="editable">薪资与流水（判差距能否补）</h3></div>
+        <div class="hr-body">
+          <ul>
+            <li class="editable">现薪构成：固定与浮动比例、奖金是季度还是年终清算？近 12 个月流水与个税能否提供？</li>
+            <li class="editable">期望与底线：20-35K 加提成结构下，第一年总收入可接受下限？是否接受与回款挂钩？</li>
+            <li class="editable">base 安排：杭州常驻、出差覆盖华东六省一市的差旅节奏是否确认。</li>
+          </ul>
+          <span class="purpose">目的：薪酬预期未谈，先把浮动收入口径核清，避免谈到最后崩掉</span>
+        </div>
       </div>
 
       <div class="hrsec">
-        <div class="hr-head"><span class="hn">三</span><h3 class="editable">稳定性与驻场安排</h3></div>
-        <div class="hr-body"><ul>            <li class="editable">您家安在上海哪里？未来 5 年有没有离开上海的打算？</li>
-            <li class="editable">岗位需要和产品、数据、市场三方紧密协作，您能接受的加班强度是怎样的？</li>
-            <li class="editable">如果项目需要短期出差到杭州或广州，您怎么安排？</li></ul><span class="purpose">目的：提前把协作强度和出差可能性说清楚，降低后期扯皮。只问安排与意愿，不涉及婚育等隐私。</span></div>
+        <button class="del-btn" type="button" onclick="delCard(this)">删除</button>
+        <div class="hr-head"><span class="hn">三</span><h3 class="editable">岗位匹配（业绩口径 + 编制）</h3></div>
+        <div class="hr-body">
+          <ul>
+            <li class="editable">考核口径：泽安这三年任务数、实际完成、回款率；+28%/+15% 的基数书面确认。</li>
+            <li class="editable">结构拆解：金融与政企各占多少？直销与渠道各占多少？产品线分布？</li>
+            <li class="editable">团队事实：6 人的分工、人均产出、培养与汰换记录。</li>
+            <li class="editable">岗位侧同步：华东编制、汇报线、指标口径、提成与回款挂钩方式。</li>
+          </ul>
+          <span class="purpose">目的：把简历里所有百分比换成绝对值与归属，同时把岗位真实约束讲清</span>
+        </div>
       </div>
 
       <div class="hrsec">
-        <div class="hr-head"><span class="hn">四</span><h3 class="editable">管理经验核真（与业务面 Q1 互补）</h3></div>
-        <div class="hr-body"><ul>            <li class="editable">您带过的最大团队多少人？直接下属几人、间接几人？汇报关系怎么设？</li>
-            <li class="editable">招过最难的一个岗位是什么？用了多久、从哪找到的？</li>
-            <li class="editable">劝退过几个人？最近一次您怎么谈的，对方什么反应？</li></ul><span class="purpose">目的：业务面 Q1 已问过权责边界，这里只做交叉验证：同一组数字前后是否一致。若两处口径不同，是重要的诚信信号。</span></div>
+        <button class="del-btn" type="button" onclick="delCard(this)">删除</button>
+        <div class="hr-head"><span class="hn">四</span><h3 class="editable">动机与风险（防过渡心态）</h3></div>
+        <div class="hr-body">
+          <ul>
+            <li class="editable">离职原因：在职看机会的具体触发事件，与业务面口径是否一致？</li>
+            <li class="editable">合同约束：泽安的竞业限制、保密、客户归属协议；离职时怎么处理？</li>
+            <li class="editable">稳定性：选新工作最看重的三个因素排序；手上在谈机会与阶段。</li>
+            <li class="editable">到岗与交接：离职周期多久？手上的客户与渠道怎么交接，哪些能带走？</li>
+          </ul>
+          <span class="purpose">目的：识别骑驴找马与客户资源合规风险（只问工作安排，不问家庭）</span>
+        </div>
       </div>
 
-      <div class="hrsec">
-        <div class="hr-head"><span class="hn">五</span><h3 class="editable">薪酬结构与目标对赌</h3></div>
-        <div class="hr-body"><ul>            <li class="editable">上一份薪酬结构是怎样的：固定、绩效、奖金各占多少？实际拿到多少？</li>
-            <li class="editable">这次期望多少？固定与浮动的比例您能接受到什么程度？</li>
-            <li class="editable">如果区域目标与奖金强绑定、前 6 个月只发固定，您能接受吗？</li></ul><span class="purpose">目的：摸清预期差距与风险偏好。候选人有过小公司创业经历，可能对浮动结构接受度更高——提前对齐可避免 offer 后反悔。</span></div>
-      </div>
-
-      <div class="hrsec">
-        <div class="hr-head"><span class="hn">六</span><h3 class="editable">合规与商务边界</h3></div>
-        <div class="hr-body"><ul>            <li class="editable">过去做增长时，您碰到过数据口径不一致的情况吗？是产品、数据还是财务的问题，您怎么处理的？</li>
-            <li class="editable">如果市场部要求把不好的数据藏起来不报，您怎么处理？</li>
-            <li class="editable">您如何理解公司的合规红线：数据造假、虚报预算、礼品、报销、关联交易？</li></ul><span class="purpose">目的：做增长和投放的人常接触预算和数据口径，合规是必查项。用具体情境而非道德表态，判断其边界感与风险意识。</span></div>
-      </div>
-
-      <div class="hrsec">
-        <div class="hr-head"><span class="hn">七</span><h3 class="editable">到岗可行性与背景调查</h3></div>
-        <div class="hr-body"><ul>            <li class="editable">目前是否在职？手上有没有其他 offer 在谈，进展到哪一步？</li>
-            <li class="editable">最快到岗时间是什么时候？</li>
-            <li class="editable">如果做背景调查，您希望我们联系哪位前领导？有没有需要提前说明的情况？</li></ul><span class="purpose">目的：摸清竞争态势与到岗风险。主动给背调窗口并观察其坦诚度，比事后发现隐瞒的代价低得多。</span></div>
-      </div>
-
-      <div class="hrsec">
-        <div class="hr-head"><span class="hn">八</span><h3 class="editable">反问与双向吸引</h3></div>
-        <div class="hr-body"><ul>            <li class="editable">您有什么想问我们的？</li>
-            <li class="editable">关于区域目标、团队编制、汇报关系，您最想确认哪一点？</li>
-            <li class="editable">如果让您用一句话说服我们选您，您会说什么？</li></ul><span class="purpose">目的：收尾双向选择。从其提问判断关注点偏「要资源」还是「担责任」，并借机坦诚说明岗位真实挑战与公司能给的支持。</span></div>
-      </div></div>
+    </div>
     <button class="add-btn" type="button" onclick="addCard('hr')">+ 添加 HR面问题卡</button>
   </section>
 
-
-  <!-- ===== 6 时间分配表 ===== -->
-  
+  <!-- ===== 7 时间分配表 ===== -->
   <section data-mod="agenda">
-    <div class="sec"><span class="no">AGENDA</span><h2>时间分配与节奏要点</h2></div>
-    <div class="tables">
-      <div class="ttable" id="biz-tt">
-        <h3><span class="tt">业</span>业务面 30min</h3>
-        <div class="trow"><span>事实摸底：管理权责、数字构成（Q1-Q2）</span><span class="min">5'</span></div>
-        <div class="trow"><span>优势展开：从 0 到 1、裂变可复制、团队搭建（Q3-Q5）</span><span class="min">12'</span></div>
-        <div class="trow"><span>情境前瞻：经营 P&L、资源协作（Q6-Q7）</span><span class="min">7'</span></div>
-        <div class="trow"><span>验证风险：14 个月空档（Q8）</span><span class="min">4'</span></div>
-        <div class="trow"><span>动机与吸引：双向收尾（Q9）</span><span class="min">2'</span></div>
-      </div>
-      <div class="pace">
-        <h3>面试节奏要点</h3>
-        <div class="pace-row"><b>开场铺垫</b><span class="editable">「先花几分钟把您的基本盘对一下，后面好聊具体打法」——把事实摸底包装成信息收集，不是审问；准备好纸笔记录人数、金额、口径</span></div>
-        <div class="pace-row"><b>事实与判断分离</b><span class="editable">Q1-Q2 只记录不评价，哪怕数字有疑点也先记下；疑点留到 Q8 及追问再收口，避免前半段就形成对抗</span></div>
-        <div class="pace-row"><b>收尾 5 分钟</b><span class="editable">坦诚说明岗位真实挑战（预算管理、跨团队协作）与公司能给的支持；留时间反问；明确下一步时间点</span></div>
-      </div>
+    <div class="sec"><span class="no">AGENDA</span><h2>30 分钟 · 业务面时间分配</h2><span class="hint">必问 5 + 选问 2 · 30 分钟 · 每题对应一个判决性疑点</span></div>
+    <div class="card">
+      <div class="ahead"><span>时间</span><span>环节</span><span>目标</span><span>时长</span></div>
+        <div class="arow"><span class="at">0-6'</span><span class="aq"><b>Q1 F1 事实账本</b>：客户盘子与口径</span><span class="ag">top3 客户点名；任务基数；直销渠道占比</span><span class="am">6'</span></div>
+        <div class="arow"><span class="at">6-13'</span><span class="aq"><b>Q2 S 成功要素</b>：1200 万那一单从头讲</span><span class="ag">商机来源与决策链；个人角色与渠道角色</span><span class="am">7'</span></div>
+        <div class="arow"><span class="at">13-19'</span><span class="aq"><b>Q3 S 成功要素</b>：6 人团队怎么带</span><span class="ag">培养与淘汰案例；指标拆分与台账运作</span><span class="am">6'</span></div>
+        <div class="arow"><span class="at">19-25'</span><span class="aq"><b>Q4 C 情境前瞻</b>：换平台打法怎么改</span><span class="ag">认人还是认平台；渠道跟走比例；第一年优先级</span><span class="am">6'</span></div>
+        <div class="arow"><span class="at">25-30'</span><span class="aq"><b>Q5 M 动机收尾</b>：在职为什么看机会</span><span class="ag">触发事件；薪酬底线；在谈机会与选择标准</span><span class="am">5'</span></div>
+    </div>
+    <div class="card" style="margin-top:10px"><div class="card-title">业务面节奏</div>
+      <ul class="editable">
+        <li>三问原则不变，但<b>先证真再证强</b>：口径对不上先停下核实，不要顺着候选人的叙事往前跑。</li>
+        <li>Q1 口径纠缠超过 2 分钟就转 Q2，剩余口径用选问 Q6 收。</li>
+        <li>追问是弹性资源：主问题答透就不必问完；但每题至少拿到一个可交付物（客户名／基数／一个具体的人）。</li>
+        <li>选问按时间启用：回款续保没聊清用 Q6，集成商角色没聊清用 Q7。</li>
+      </ul>
     </div>
   </section>
-
-
-  <!-- ===== footer ===== -->
-  <footer data-mod="footer" style="margin-top:34px;padding-top:16px;padding-bottom:260px;border-top:1px solid var(--line);display:flex;justify-content:space-between;font-size:16px;color:var(--ink-2)">
-    <span><b>面试官工作台</b> · 由 interviewer-kit 生成</span>
-    <span>可点击编辑 · 导出长图为 750px 版式</span>
-  </footer>
 
 </div>
 
@@ -724,16 +753,22 @@
     if(kind==='biz'){
       d.innerHTML=
         '<button class="del-btn" type="button" onclick="delCard(this)">删除</button>'+
-        '<div class="qc-head"><span class="qc-num">'+num+'</span><span class="qc-type s editable">S 成功要素</span><span class="qc-dim editable">'+label+'：</span></div>'+
+        '<div class="qc-head"><span class="qc-num">'+num+'</span><span class="qc-type s editable">S 成功要素</span><span class="qc-pri">必问</span><span class="qc-dim editable">'+label+'：</span></div>'+
         '<div class="qc-main"><span class="qc-label">主问题</span><p class="qc-question editable">（填写主问题）</p></div>'+
         '<div class="qc-follow"><span class="qc-label">追问路径</span><div>'+
           '<p class="editable"><span class="skill-tag">[STAR补问]</span>（追问话术）</p>'+
           '<p class="editable"><span class="skill-tag">[递进追问]</span>（追问话术）</p>'+
         '</div></div>'+
-        '<div class="qc-reason"><span class="qc-label">设计原理</span><p class="editable">（为什么这么问）</p></div>'+
+        '<div class="qc-judge">'+
+        '<div class="qc-branch"><span class="qc-label">现场分支</span><div>'+
+          '<p class="editable"><span class="br-dir deep">往深</span><span>（听到什么 → 往下压）</span></p>'+
+          '<p class="editable"><span class="br-dir side">往侧</span><span>（听到什么 → 换角度）</span></p>'+
+          '<p class="editable"><span class="br-dir stop">往短</span><span>（听到什么 → 止损收题）</span></p>'+
+        '</div></div>'+
         '<div class="qc-pair">'+
           '<div class="pair-card good-card"><span class="pair-tag">高分锚定</span><ul class="good"><li class="editable">（期望听到）</li></ul></div>'+
           '<div class="pair-card bad-card"><span class="pair-tag">红旗信号</span><ul class="bad"><li class="editable">（不OK回答）</li></ul></div>'+
+        '</div>'+
         '</div>';
     }else{
       var cn=['一','二','三','四','五','六','七','八'];
@@ -788,8 +823,10 @@
     var oldTxt=btn.textContent;
     btn.textContent=LNG.generating;
     var page=document.getElementById('page');
-    var clone=page.cloneNode(true);
-    clone.style.transform='';clone.style.transformOrigin='';clone.style.width='750px';
+    var clone=page.cloneNode(true);     // 判读区已常显，导出直接克隆即可，长图天然全量
+    // 导出克隆体保持 750px 桌面宽排版（字号更足、3 列画像导读、4 列时间线信息密度更高）；
+    // 输出 PNG 的像素密度由 scale 控制（750 × scale），手机上会按屏幕宽度等比缩放，天然清晰。
+    clone.style.transform='';clone.style.transformOrigin='';clone.style.width='750px';var cf=clone.querySelector('footer');if(cf){cf.style.paddingBottom='20px';};
     clone.style.paddingBottom='24px';
     clone.classList.remove('narrow');
     // B9: 克隆体清空 id，避免与原页面重复 id 污染 DOM（导出用 data-mod 定位，不依赖 id）
@@ -823,9 +860,12 @@
     var W,H,scale,SEG,segs,canvas,ctx,name,suffix;
     try{
       W=clone.offsetWidth;H=clone.offsetHeight;
+      // 输出画布上限：单边 40000px、总面积 180M px。scale 取整 + 下限 2，消除亚像素模糊：
+      // 750×2=1500px 输出宽在 Retina 手机上恰好 2x 显示，天然锐利；桌面版字号（主问题 20px、正文 17px）×2 = canvas 40px / 34px 字形，渲染质量拉满。
       var MAX_DIM=40000,MAX_AREA=180e6;
       scale=Math.min(3,MAX_DIM/H,Math.sqrt(MAX_AREA/(W*H)));
-      scale=Math.max(2,Math.floor(scale));
+      scale=Math.max(2,Math.floor(scale));  // 强制整数且 ≥2
+      // 分段高度：CSS 1500px × scale（2~3）≈ 3000~4500 canvas px，单段 canvas ≤ 750*3*4500 ≈ 10.1M px，安全。
       SEG=Math.min(H,1500);
       segs=Math.max(1,Math.ceil(H/SEG));
       canvas=document.createElement('canvas');

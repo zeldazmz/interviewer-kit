@@ -264,5 +264,5 @@
 ## 附录 B：一问一卡英文排版要点
 
 - 维度标签：`Primary: outcome ownership · Secondary: metric definition, repeatability`
-- 主问题标签：`Question`；追问标签：`Follow-ups`；设计原理：`Why this works`；高分/红旗：`Strong signals` / `Red flags`
+- 主问题标签：`Question`；追问标签：`Follow-ups`；现场分支：`Live branches`；高分/红旗：`Strong signals` / `Red flags`（不输出设计原理/机制依据）
 - 时间表：`Opening / Strength deep-dive / Risk validation / Motivation & close`，时长写 `3 min` 不写 `3'`
