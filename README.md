@@ -184,8 +184,8 @@ Q1 · F1 事实账本 · 必问 · 6′ · 客户盘子与口径
 
 | | 在线预览 | 源码 | 场景 |
 |---|---|---|---|
-| 中文样例 | [在线打开](https://zeldazmz.github.io/interviewer-kit/%E6%B5%8B%E8%AF%95%E7%AE%80%E5%8E%86-%E5%8D%8E%E4%B8%9C%E5%8C%BA%E5%9F%9F%E9%94%80%E5%94%AE%E6%80%BB%E7%9B%91-%E9%9D%A2%E8%AF%95%E6%B8%85%E5%8D%95%EF%BC%88%E8%99%9A%E6%9E%84%E7%A4%BA%E4%BE%8B%EF%BC%89.html) | [查看源码](examples/测试简历-华东区域销售总监-面试清单（虚构示例）.html) | 网络安全 · 华东区域销售总监 · v4.6 疑点驱动版 |
-| 中文样例简历 | [下载 docx](https://zeldazmz.github.io/interviewer-kit/%E6%B5%8B%E8%AF%95%E7%AE%80%E5%8E%86-%E7%BD%91%E7%BB%9C%E5%AE%89%E5%85%A8%E9%94%80%E5%94%AE-%E5%8D%8E%E4%B8%9C%E5%8C%BA%E5%9F%9F%E9%94%80%E5%94%AE%E6%80%BB%E7%9B%91.docx) | [查看源码](examples/测试简历-网络安全销售-华东区域销售总监.docx) | 配套虚构简历（网安销售） |
+| 中文样例 | [在线打开](https://zeldazmz.github.io/interviewer-kit/examples/%E6%B5%8B%E8%AF%95%E7%AE%80%E5%8E%86-%E5%8D%8E%E4%B8%9C%E5%8C%BA%E5%9F%9F%E9%94%80%E5%94%AE%E6%80%BB%E7%9B%91-%E9%9D%A2%E8%AF%95%E6%B8%85%E5%8D%95%EF%BC%88%E8%99%9A%E6%9E%84%E7%A4%BA%E4%BE%8B%EF%BC%89.html) | [查看源码](examples/测试简历-华东区域销售总监-面试清单（虚构示例）.html) | 网络安全 · 华东区域销售总监 · v4.6 疑点驱动版 |
+| 中文样例简历 | [下载 docx](https://zeldazmz.github.io/interviewer-kit/examples/%E6%B5%8B%E8%AF%95%E7%AE%80%E5%8E%86-%E7%BD%91%E7%BB%9C%E5%AE%89%E5%85%A8%E9%94%80%E5%94%AE-%E5%8D%8E%E4%B8%9C%E5%8C%BA%E5%9F%9F%E9%94%80%E5%94%AE%E6%80%BB%E7%9B%91.docx) | [查看源码](examples/测试简历-网络安全销售-华东区域销售总监.docx) | 配套虚构简历（网安销售） |
 
 `examples/` 只放虚构样例。真实用例不随仓库分发：产物按 `<候选人>-<岗位>-面试清单.html` 命名放在任务工作区，候选人姓名脱敏为编号，产物里不写公司名等可定位到具体组织的信息。
 
